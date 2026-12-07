@@ -1,0 +1,29 @@
+MEU SEMESTRE 5.2 — REMASTERIZAÇÃO VISUAL DAS NOTIFICAÇÕES
+
+ARQUIVO PRINCIPAL
+- index.html
+
+INSTALAÇÃO
+1. Faça uma cópia de segurança do index.html atualmente publicado.
+2. Extraia este pacote.
+3. Substitua somente o index.html na raiz do repositório usado pelo GitHub Pages.
+4. Faça o commit e aguarde a publicação do GitHub Pages.
+5. Abra o site e confira a central pelo ícone de sino no topo e as preferências em Configurações.
+
+O QUE FOI ALTERADO
+- A central de notificações recebeu cabeçalho em gradiente, indicadores, filtros segmentados, cartões, estados vazios ilustrados e ações redesenhadas.
+- As preferências agora aparecem em cartões por categoria, com cores próprias e seletores animados.
+- A área de avisos do navegador foi reorganizada e mantém a explicação sobre permissões.
+- Animações suaves foram adicionadas à abertura, cartões, ícones e estados vazios.
+- O tema escuro e as telas pequenas receberam estilos específicos.
+
+O QUE FOI PRESERVADO
+- Regras que geram notificações a partir dos registros reais do estudante.
+- Marcação como lida, dispensar, filtros e navegação até o registro relacionado.
+- Preferências por categoria e opção de avisos nativos do navegador.
+- Onboarding 5.1, dados existentes, armazenamento e configuração do Firebase.
+
+IMPORTANTE
+Esta atualização é uma remasterização visual da 5.2. Não apague os dados do navegador e não altere as regras ou chaves do Firebase. O pacote não cria dados de demonstração.
+
+Os avisos nativos do navegador continuam limitados ao período em que a plataforma está aberta; notificações push garantidas com o navegador fechado exigem configuração adicional de Firebase Cloud Messaging e service worker.
