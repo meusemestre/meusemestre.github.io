@@ -1,0 +1,25 @@
+MEU SEMESTRE 5.3 — AJUSTE DO FORMULÁRIO DE COMPROMISSOS
+
+O QUE ESTA ATUALIZAÇÃO CORRIGE
+- Redimensiona o campo de data para não esticar junto com cartões vizinhos.
+- Organiza a data ao lado dos detalhes acadêmicos ou pessoais.
+- Reúne horário, duração e deslocamentos em uma grade horizontal compacta.
+- Mantém local e lembrete em uma segunda linha equilibrada.
+- Transforma Repetição em uma faixa compacta, com seletor alinhado.
+- Ajusta o modal para tablet e celular, mantendo rolagem interna e ações acessíveis.
+
+INSTALAÇÃO
+1. Faça uma cópia de segurança do index.html que está publicado.
+2. Baixe este ZIP e extraia o conteúdo.
+3. Substitua somente o index.html na raiz do repositório GitHub Pages.
+4. Faça commit e aguarde a atualização do site.
+
+IMPORTANTE
+- Esta é uma correção visual da versão 5.3; o número da versão do aplicativo permanece 5.3.
+- Não altera a estrutura dos compromissos, os campos enviados pelo formulário, as regras de recorrência,
+  os conflitos, as notificações, o Firebase ou o armazenamento.
+- Não apague dados do navegador nem limpe o armazenamento local.
+
+PRÉVIAS
+As imagens em /previews mostram a composição proposta em tablet e celular, usando as regras visuais
+extraídas da própria versão 5.3 e uma estrutura de formulário equivalente.
