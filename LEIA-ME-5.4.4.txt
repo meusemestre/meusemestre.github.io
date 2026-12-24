@@ -1,0 +1,13 @@
+MEU SEMESTRE 5.4.4 — ATUALIZAÇÃO DE PALETAS
+
+Esta atualização contém somente as duas correções finais apontadas nas capturas:
+1. O cartão ilustrativo “Semestre em foco” agora utiliza a superfície e o acento da paleta selecionada, inclusive no modo escuro.
+2. Os cartões de preferências de notificações deixam de usar o fundo azul-marinho fixo e passam a acompanhar a base escura da paleta ativa.
+
+As cores próprias de cada categoria de notificação (ícones, bordas de destaque e interruptores) foram preservadas.
+
+INSTALAÇÃO
+1. Faça um backup dos seus dados no próprio Meu Semestre.
+2. Baixe o ZIP e extraia o index.html.
+3. Substitua apenas o index.html na raiz do repositório do GitHub Pages.
+4. Não altere o Firebase e não limpe os dados do navegador.
