@@ -2916,7 +2916,16 @@ function renderOnboarding(){
 function startOnboarding(replay=false){onboardingIsReplay=!!replay;onboardingStep=0;onboardingBusy=false;const backdrop=$('#onboardingBackdrop');if(!backdrop)return;backdrop.hidden=false;document.body.classList.add('onboarding-active');renderOnboarding();setTimeout(()=>$('#onboardingNext')?.focus(),80)}
 function changeOnboardingStep(next){if(onboardingBusy)return;const target=Math.max(0,Math.min(onboardingContent.length-1,next));if(target===onboardingStep)return;onboardingBusy=true;const stage=$('#onboardingStage');stage?.classList.add('is-leaving');setTimeout(()=>{onboardingStep=target;renderOnboarding();stage?.classList.remove('is-leaving');onboardingBusy=false;},170)}
 async function finishOnboarding(createSemester=false){if(onboardingBusy)return;onboardingBusy=true;state.settings.onboardingCompleted=true;const saved=await save();$('#onboardingBackdrop').hidden=true;document.body.classList.remove('onboarding-active');onboardingBusy=false;if(!saved)toast('A apresentação foi concluída, mas não foi possível confirmar o salvamento. Faça um backup antes de sair.');if(createSemester){navigate('semesters');setTimeout(()=>add('semester'),120)}else if(saved){toast('Tudo pronto. Sua organização começa quando você quiser.')}}
-function maybeStartFirstRunOnboarding(hadSavedState){if(hadSavedState)return;if(state.settings?.onboardingCompleted||hasMeaningfulData(state))return;setTimeout(()=>startOnboarding(false),450)}
+function maybeStartFirstRunOnboarding(hadSavedState){
+ // Visitante sem uma sessao Google: reapresentar o onboarding em cada nova
+ // entrada no site. O fechamento vale apenas para a sessao atual; esta funcao
+ // e chamada uma vez durante load(), nao durante a navegacao entre paginas.
+ if(!currentUser){setTimeout(()=>startOnboarding(false),450);return;}
+ // Usuarios autenticados mantem o comportamento habitual.
+ if(hadSavedState)return;
+ if(state.settings?.onboardingCompleted||hasMeaningfulData(state))return;
+ setTimeout(()=>startOnboarding(false),450);
+}
 const navGroupPages={agenda:['calendar','schedule','tasks','planner'],academico:['semesters','subjects','grades','attendance','reports'],estudos:['study','flashcards'],biblioteca:['materials','documents']};
 let navExpandedGroups={agenda:false,academico:false,estudos:false,biblioteca:false};
 function navGroupForPage(page){return Object.keys(navGroupPages).find(group=>navGroupPages[group].includes(page))||''}
