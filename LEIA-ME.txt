@@ -1,10 +1,14 @@
-MEU SEMESTRE — IDENTIDADE SEM NÚMERO DE VERSÃO
+MEU SEMESTRE — AJUSTE DO ONBOARDING PARA VISITANTES
 
-Esta atualização remove os indicadores visuais de versão e mantém a identificação da plataforma apenas como “Meu Semestre”.
+O QUE MUDA
+- Quando o visitante abre o site sem uma sessão Google autenticada, o onboarding aparece em cada nova entrada/carregamento do site.
+- Se o visitante fechar ou pular o onboarding, ele permanece fechado durante aquela sessão de navegação. Não reaparece ao trocar entre as páginas internas; volta a aparecer na próxima vez que o site for aberto/recarregado.
+- Depois que a pessoa entra com Google, o comportamento de conta autenticada é mantido: o onboarding aparece para contas novas ainda não inicializadas e não fica reaparecendo para quem já o concluiu ou já possui dados salvos.
 
-Para instalar:
-1. Faça um backup completo dentro do Meu Semestre.
-2. No repositório do GitHub Pages, substitua somente o index.html da raiz pelo arquivo deste pacote.
-3. Aguarde a publicação do GitHub Pages e recarregue o site.
+ATUALIZAÇÃO
+1. Faça um backup dos dados pela própria plataforma.
+2. Baixe e extraia este ZIP.
+3. Substitua somente o index.html na raiz do repositório do GitHub Pages.
+4. Não altere o Firebase e não apague os dados do navegador.
 
-Não altere o Firebase e não limpe os dados do navegador. A atualização preserva o armazenamento local, os dados e a sincronização existentes.
+A alteração não limpa, migra ou sobrescreve registros acadêmicos. Ela muda apenas a condição de exibição do onboarding.
