@@ -1,0 +1,32 @@
+MEU SEMESTRE — MOBILE REMASTER
+================================
+
+O QUE FOI FEITO
+- Corrigido o cabeçalho mobile que ultrapassava a largura da tela.
+- A busca global fica compacta e se expande sobre o cabeçalho quando recebe foco.
+- Login Google, notificações, alternância de tema e adicionar continuam acessíveis.
+- Cartão inicial da Visão Geral mais compacto e organizado.
+- Indicadores ajustados para que títulos e descrições possam quebrar linha sem cortes.
+- Regras complementares para conter a largura dos módulos no celular.
+- Tabelas mantêm rolagem interna, quando necessário.
+
+O QUE FOI PRESERVADO
+- Funcionalidades, IDs, botões, eventos, navegação e formulários existentes.
+- Configuração Firebase, autenticação, Firestore, IndexedDB e formato dos dados.
+- Todos os blocos JavaScript foram comparados byte a byte e não foram alterados.
+- As animações existentes não foram removidas nem substituídas.
+- As novas regras atuam apenas em telas de até 760 px; não modificam o layout desktop.
+
+COMO TESTAR SEM SUBSTITUIR O SITE PRINCIPAL
+1. Faça backup dos dados em Configurações > Backup e restauração.
+2. No GitHub, crie uma pasta chamada teste-mobile.
+3. Envie o index.html deste pacote para dentro dessa pasta. Copie também favicon.png e favicon.ico atuais da raiz para a pasta de teste.
+4. Depois que o GitHub Pages publicar, abra https://meusemestre.github.io/teste-mobile/.
+5. A pasta de teste compartilha o armazenamento local e a conta Google com o site principal, pois usa o mesmo domínio. Faça backup antes e evite ações destrutivas durante o teste.
+6. Teste no celular: menu, busca, login Google, notificações, tema, botão de adicionar e as páginas principais.
+7. Se estiver tudo aprovado, substitua manualmente o index.html da raiz pelo arquivo testado.
+
+IMPORTANTE
+- O index.html da raiz do repositório não foi alterado por esta entrega.
+- Esta versão é uma prévia de teste; a publicação continua sob seu controle.
+- Não é necessário apagar dados do navegador nem alterar Firebase.

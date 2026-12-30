@@ -5290,6 +5290,92 @@ body.dark[data-palette] .notification-pref-icon {
 }
 body.dark[data-palette] .notification-pref-copy strong { color: var(--ink) !important; }
 body.dark[data-palette] .notification-pref-copy small { color: var(--muted) !important; }
+
+/* Meu Semestre Mobile Remaster — camada responsiva isolada.
+   Mantém recursos, eventos e animações existentes. */
+@media (max-width:760px) {
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  body{min-width:0}
+  .app,.main{width:100%;min-width:0}
+  .main{margin-left:0}
+
+  /* Cabeçalho compacto, sem rolagem horizontal. */
+  .topbar{width:100%;height:60px;min-height:60px;padding:0 10px;gap:6px;overflow:visible;box-sizing:border-box}
+  .topbar>div:first-child{flex:0 1 auto;min-width:0;gap:7px}
+  .topbar .menu-toggle{display:grid;width:35px;min-width:35px;height:35px;flex:0 0 35px;padding:0}
+  .topbar .crumb{max-width:88px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+  .top-actions{position:relative;display:flex;flex:0 0 auto;min-width:0;align-items:center;gap:4px;overflow:visible}
+  .search-area{position:static;z-index:70;display:flex;flex:0 0 35px;width:35px;min-width:35px;overflow:visible}
+  .topbar .search{position:relative;width:35px;min-width:35px;height:35px;flex:0 0 35px;gap:0;padding:0 9px;border-radius:11px;overflow:hidden}
+  .topbar .search input{width:0;min-width:0;padding:0;opacity:0}
+  .topbar .search:focus-within{position:absolute;z-index:90;top:50%;right:0;width:min(280px,calc(100vw - 20px));height:39px;padding:0 12px;gap:8px;transform:translateY(-50%);background:var(--surface);border-color:color-mix(in srgb,var(--blue) 55%,var(--line));box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 12%,transparent),0 12px 28px rgba(24,48,88,.13)}
+  .topbar .search:focus-within input{width:100%;min-width:0;opacity:1}
+  .topbar .search-results{top:calc(100% + 8px);right:0;width:min(420px,calc(100vw - 20px));max-height:calc(100dvh - 100px)}
+  .topbar .auth-button{display:inline-flex;width:35px;min-width:35px;max-width:35px;height:35px;min-height:35px;flex:0 0 35px;justify-content:center;gap:0;padding:0;overflow:hidden;border-radius:11px}
+  .topbar .auth-button #authButtonLabel{display:none}
+  .topbar .auth-button .google-logo-frame,.topbar .auth-button .auth-avatar{width:18px;min-width:18px;height:18px;margin:0}
+  .topbar #notificationButton,.topbar #themeToggle,.topbar #quickAdd{width:35px;min-width:35px;height:35px;flex:0 0 35px;padding:0;border-radius:11px}
+
+  /* Conteúdo: os módulos respeitam a largura útil do telefone. */
+  .content{width:100%;max-width:100%;min-width:0;padding:17px 12px 32px}
+  #content,#content>*,#content .overview-page,#content .dashboard-layout,#content .dashboard-main,#content .dashboard-aside,#content .panel,#content .card,#content .metric{min-width:0;max-width:100%}
+  #content .page-head{min-width:0;gap:10px}
+  #content .page-head h1{overflow-wrap:anywhere}
+  #content .head-actions,#content .toolbar{max-width:100%;flex-wrap:wrap}
+  #content .table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #content img,#content video,#content canvas{max-width:100%;height:auto}
+  #content .form-grid,#content .settings-grid{grid-template-columns:minmax(0,1fr)}
+  #content .field.full{grid-column:1}
+  #content .week-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #content .calendar-grid,#content .calendar-grid-pro{min-width:0;max-width:100%}
+
+  /* Visão geral: hero mais enxuto e indicadores com textos completos. */
+  .overview-page{gap:12px}
+  .overview-hero{display:block;min-height:0;padding:19px 16px;border-radius:19px}
+  .overview-hero-copy{width:100%;max-width:none;min-width:0}
+  .overview-hero-visual{display:none}
+  .overview-kicker{gap:8px;margin-bottom:9px;font-size:8px;letter-spacing:.13em}
+  .overview-hero h1{font-size:clamp(24px,7vw,28px);line-height:1.14}
+  .overview-hero p{max-width:100%;margin-top:8px;font-size:11.5px;line-height:1.55}
+  .overview-hero-meta{display:flex;align-items:flex-start;gap:8px;margin-top:13px}
+  .overview-semester-pill{min-height:32px;max-width:100%;white-space:normal;line-height:1.35}
+  .overview-date{font-size:9px;line-height:1.4}
+  .overview-hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:13px}
+  .overview-hero-actions .btn{width:100%;min-width:0;min-height:40px;padding:8px 9px;justify-content:center;white-space:normal;text-align:center;line-height:1.3;font-size:9.5px}
+  .overview-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .overview-kpi{min-width:0;min-height:112px;padding:11px 10px;border-radius:14px}
+  .overview-kpi-head{align-items:flex-start;gap:5px;font-size:8px;line-height:1.3}
+  .overview-kpi-head>span:first-child{min-width:0;overflow-wrap:anywhere}
+  .overview-kpi-icon{width:29px;min-width:29px;height:29px;border-radius:10px}
+  .overview-kpi-icon svg{width:16px;height:16px}
+  .overview-kpi-value{margin-top:8px;font-size:22px}
+  .overview-kpi>small{min-height:0;margin-top:4px;font-size:8px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+  .overview-kpi-accent{width:68px;height:68px;right:-18px;bottom:-28px;pointer-events:none}
+  .overview-panel,.overview-progress-panel{padding:14px 13px;border-radius:15px}
+  .overview-panel .panel-head,.overview-progress-panel .panel-head{gap:8px}
+  .overview-panel .panel-head .btn{flex:0 0 auto;white-space:nowrap}
+}
+@media (max-width:390px){
+  .topbar{padding-right:8px;padding-left:8px;gap:5px}
+  .topbar>div:first-child{gap:5px}
+  .topbar .crumb{max-width:69px;font-size:9px}
+  .top-actions{gap:3px}
+  .topbar .menu-toggle,.topbar .auth-button,.topbar #notificationButton,.topbar #themeToggle,.topbar #quickAdd,.search-area,.topbar .search{width:33px;min-width:33px;height:33px;flex-basis:33px}
+  .topbar .search:focus-within{width:min(270px,calc(100vw - 16px));height:38px;flex-basis:auto}
+  .content{padding-right:10px;padding-left:10px}
+  .overview-hero{padding:18px 14px}
+  .overview-hero h1{font-size:24px}
+  .overview-hero-actions .btn{font-size:9px;padding:8px 6px}
+  .overview-kpi{padding:10px 9px}
+  .overview-kpi-head{font-size:7.5px}
+  .overview-kpi-value{font-size:21px}
+  .overview-kpi>small{font-size:7.5px}
+}
+@media (max-width:350px){
+  .topbar .crumb{display:none}
+  .topbar>div:first-child{flex:0 0 33px}
+  .overview-hero-actions{grid-template-columns:1fr}
+}
 </style>
 
 </body></html>
