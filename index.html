@@ -5562,7 +5562,7 @@ function msInitCustomSelects(){
   });
  });
  [$('#content'),$('#modalBody')].filter(Boolean).forEach(root=>{
-  msSelectObserver.observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled','label','value','min','max','readonly','required','step']});
+  msSelectObserver.observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled','label','value','min','max','readonly','required','step','type']});
  });
 }
 
@@ -5675,6 +5675,7 @@ function msRenderDatePicker(){
  const prev=msDateLayer.querySelector('[data-ms-date-shift="-1"]'),next=msDateLayer.querySelector('[data-ms-date-shift="1"]');
  prev.disabled=!msDateMonthReachable(year,month-1);next.disabled=!msDateMonthReachable(year,month+1);
  const clear=msDateLayer.querySelector('[data-ms-date-clear]');clear.disabled=input.required||!input.value;clear.style.opacity=clear.disabled?'.4':'1';
+ const todayButton=msDateLayer.querySelector('[data-ms-date-today]');todayButton.disabled=!msDateAllowed(today);todayButton.style.opacity=todayButton.disabled?'.4':'1';
 }
 function msPositionDatePicker(){
  if(!msDateLayer||!msActiveDateInput||!msDateLayer.classList.contains('is-open'))return;
@@ -5699,6 +5700,7 @@ function msOpenDatePicker(input){
  msRenderDatePicker();msDateLayer.classList.add('is-open');msDateLayer.setAttribute('aria-hidden','false');
  const trigger=input.closest('.ms-date-shell')?.querySelector('.ms-date-trigger');trigger?.setAttribute('aria-expanded','true');
  msPositionDatePicker();document.body.classList.add('ms-date-picker-open');
+ requestAnimationFrame(()=>{const selectedDay=msDateLayer.querySelector('.ms-date-day.is-selected:not(:disabled)')||msDateLayer.querySelector('.ms-date-day.is-today:not(:disabled)')||msDateLayer.querySelector('.ms-date-day:not(:disabled)');selectedDay?.focus({preventScroll:true})});
 }
 function msChooseDate(value){
  const input=msActiveDateInput;if(!input)return;
@@ -5729,6 +5731,11 @@ function msInitCustomDates(){
  document.addEventListener('keydown',e=>{
   if(!msDateLayer?.classList.contains('is-open'))return;
   if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();msCloseDatePicker(true);return}
+  if(e.key==='Tab'){
+   const buttons=Array.from(msDateLayer.querySelectorAll('button:not(:disabled)'));
+   if(buttons.length&&e.shiftKey&&document.activeElement===buttons[0]){e.preventDefault();buttons[buttons.length-1].focus()}
+   else if(buttons.length&&!e.shiftKey&&document.activeElement===buttons[buttons.length-1]){e.preventDefault();buttons[0].focus()}
+  }
   if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)&&e.target.classList.contains('ms-date-day')){
    const n=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:e.key==='ArrowUp'?-7:7;
    const current=msDateParse(e.target.dataset.msDateValue);if(!current)return;
