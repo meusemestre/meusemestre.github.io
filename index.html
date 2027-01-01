@@ -2302,6 +2302,19 @@ body.dark .ms-cloud-choice-card{background:color-mix(in srgb,var(--bg) 66%,var(-
 @media(prefers-reduced-motion:reduce){
  .ms-progress-dashboard-track i,.ms-progress-level-track span,.ms-progress-achievement-track i{transition:none!important}
 }
+
+/* Cartão da Jornada: cores próprias, mais saturadas que os tokens de destaque
+   usados em ícones e controles no tema escuro. */
+body[data-palette="blue"] .ms-progress-hero{background:linear-gradient(118deg,#2459d7 0%,#3477ed 56%,#4b86f4 100%);box-shadow:0 15px 36px rgba(37,91,215,.24)}
+body[data-palette="pink"] .ms-progress-hero{background:linear-gradient(118deg,#a92f68 0%,#c13d7c 56%,#d45491 100%);box-shadow:0 15px 36px rgba(193,61,124,.22)}
+body[data-palette="green"] .ms-progress-hero{background:linear-gradient(118deg,#116d54 0%,#168567 56%,#20a17c 100%);box-shadow:0 15px 36px rgba(22,133,103,.22)}
+body[data-palette="red"] .ms-progress-hero{background:linear-gradient(118deg,#ad343e 0%,#c6414c 56%,#dc5962 100%);box-shadow:0 15px 36px rgba(198,65,76,.23)}
+body.dark[data-palette="blue"] .ms-progress-hero{background:linear-gradient(118deg,#1d4fc1 0%,#2868df 55%,#3979ef 100%);box-shadow:0 16px 38px rgba(25,79,193,.3)}
+body.dark[data-palette="pink"] .ms-progress-hero{background:linear-gradient(118deg,#81234f 0%,#a92f68 55%,#c5417f 100%);box-shadow:0 16px 38px rgba(169,47,104,.28)}
+body.dark[data-palette="green"] .ms-progress-hero{background:linear-gradient(118deg,#0b5743 0%,#116d54 55%,#178568 100%);box-shadow:0 16px 38px rgba(17,109,84,.28)}
+body.dark[data-palette="red"] .ms-progress-hero{background:linear-gradient(118deg,#8e2932 0%,#b93640 55%,#d34c57 100%);box-shadow:0 16px 38px rgba(185,54,64,.3)}
+.ms-progress-hero-copy p{color:rgba(255,255,255,.88)}
+.ms-progress-eyebrow,.ms-progress-level-foot{color:rgba(255,255,255,.9)}
 </style>
 </head>
 <body>
