@@ -2737,7 +2737,7 @@ function showCloudChoiceDialog(config){
    resolve(!!value);
   };
   const onKey=e=>{
-   if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();finish(false);return}
+   if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();return}
    if(e.key==='Tab'){
     const buttons=Array.from(root.querySelectorAll('button:not(:disabled)'));
     if(!buttons.length)return;
