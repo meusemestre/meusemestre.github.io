@@ -2316,6 +2316,76 @@ body.dark[data-palette="red"] .ms-progress-hero{background:linear-gradient(118de
 .ms-progress-hero-copy p{color:rgba(255,255,255,.88)}
 .ms-progress-eyebrow,.ms-progress-level-foot{color:rgba(255,255,255,.9)}
 </style>
+<style id="meu-semestre-custom-date-picker">
+.ms-date-shell{position:relative;display:flex;width:100%;min-width:0;max-width:100%;align-items:stretch}
+.ms-date-native{position:absolute!important;left:0!important;bottom:0!important;display:block!important;width:1px!important;height:1px!important;min-width:1px!important;min-height:1px!important;margin:0!important;padding:0!important;border:0!important;opacity:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;pointer-events:none!important}
+.ms-date-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-width:0;min-height:45px;padding:10px 13px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink);font:650 12px/1.4 "Manrope",Inter,system-ui,sans-serif;text-align:left;box-shadow:0 3px 10px rgba(25,48,88,.035);transition:border-color .2s,background .2s,box-shadow .2s,transform .18s}
+.ms-date-trigger:hover:not(:disabled){border-color:color-mix(in srgb,var(--blue) 48%,var(--line));background:color-mix(in srgb,var(--blue) 3%,var(--surface))}
+.ms-date-trigger:focus-visible{outline:0;border-color:var(--blue);box-shadow:var(--focus-ring)}
+.ms-date-trigger[aria-expanded="true"]{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 12%,transparent)}
+.ms-date-trigger:disabled{opacity:.52;cursor:not-allowed}
+.ms-date-trigger-copy{display:grid;gap:2px;min-width:0}
+.ms-date-trigger-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-weight:700}
+.ms-date-trigger-value.is-empty{color:var(--muted);font-weight:550}
+.ms-date-trigger-caption{color:var(--muted);font-size:8px;font-weight:650;letter-spacing:.2px}
+.ms-date-trigger-icon{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:10px;background:var(--soft);color:var(--blue);transition:transform .2s,background .2s}
+.ms-date-trigger-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ms-date-trigger[aria-expanded="true"] .ms-date-trigger-icon{transform:scale(1.06);background:color-mix(in srgb,var(--blue) 15%,var(--surface))}
+.ms-date-layer{position:fixed;inset:0;z-index:12500;display:none;pointer-events:none}
+.ms-date-layer.is-open{display:block;pointer-events:auto}
+.ms-date-scrim{position:absolute;inset:0;background:transparent}
+.ms-date-panel{position:fixed;z-index:1;width:min(360px,calc(100vw - 24px));max-height:min(570px,calc(100dvh - 24px));overflow:auto;padding:16px;border:1px solid color-mix(in srgb,var(--blue) 18%,var(--line));border-radius:21px;background:var(--surface);color:var(--ink);box-shadow:0 24px 72px rgba(8,24,52,.25),0 5px 18px rgba(8,24,52,.08);transform-origin:top left;animation:msDatePopoverIn .19s cubic-bezier(.2,.75,.25,1) both;overscroll-behavior:contain}
+@keyframes msDatePopoverIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.ms-date-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.ms-date-heading-copy{display:grid;gap:3px;min-width:0}
+.ms-date-kicker{color:var(--blue);font-size:8px;font-weight:850;letter-spacing:1.35px;text-transform:uppercase}
+.ms-date-selected-label{color:var(--ink);font:800 17px/1.25 "Plus Jakarta Sans","Manrope",sans-serif;letter-spacing:-.45px}
+.ms-date-heading-actions{display:flex;gap:6px}
+.ms-date-nav{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--blue);transition:background .18s,border-color .18s,transform .18s}
+.ms-date-nav:hover:not(:disabled){border-color:color-mix(in srgb,var(--blue) 38%,var(--line));background:var(--soft);transform:translateY(-1px)}
+.ms-date-nav:disabled{opacity:.3;cursor:not-allowed}
+.ms-date-nav svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ms-date-month-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 1px 10px;padding:10px 11px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--blue) 4%,var(--surface))}
+.ms-date-month-title{color:var(--ink);font-size:11px;font-weight:800;text-transform:capitalize}
+.ms-date-month-hint{color:var(--muted);font-size:8px;font-weight:650}
+.ms-date-weekdays,.ms-date-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.ms-date-weekday{display:grid;place-items:center;min-height:25px;color:var(--muted);font-size:8px;font-weight:850;letter-spacing:.3px}
+.ms-date-day{position:relative;display:grid;place-items:center;min-width:0;aspect-ratio:1;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--ink);font:650 11px "Manrope",sans-serif;transition:background .16s,border-color .16s,color .16s,transform .16s}
+.ms-date-day:hover:not(:disabled){border-color:color-mix(in srgb,var(--blue) 25%,var(--line));background:var(--soft);color:var(--blue);transform:scale(1.04)}
+.ms-date-day.is-selected{border-color:var(--button-primary,var(--blue));background:var(--button-primary,var(--blue));color:#fff;font-weight:850;box-shadow:0 5px 13px color-mix(in srgb,var(--button-primary,var(--blue)) 23%,transparent)}
+.ms-date-day.is-today:not(.is-selected):after{content:"";position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--blue)}
+.ms-date-day.is-outside{color:var(--muted);opacity:.35}
+.ms-date-day:disabled{opacity:.25;cursor:not-allowed}
+.ms-date-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
+.ms-date-footer-note{color:var(--muted);font-size:8px;line-height:1.45}
+.ms-date-footer-actions{display:flex;gap:7px}
+.ms-date-footer-button{min-height:34px;padding:7px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted);font:750 9px "Manrope",sans-serif;transition:background .18s,border-color .18s,color .18s}
+.ms-date-footer-button:hover{border-color:color-mix(in srgb,var(--blue) 35%,var(--line));background:var(--soft);color:var(--blue)}
+.ms-date-footer-button.is-primary{border-color:transparent;background:var(--button-primary,var(--blue));color:#fff}
+.ms-date-footer-button.is-primary:hover{filter:brightness(1.07);color:#fff}
+body.dark .ms-date-panel{box-shadow:0 26px 78px rgba(0,0,0,.48),0 5px 20px rgba(0,0,0,.22)}
+body.dark .ms-date-month-row{background:color-mix(in srgb,var(--blue) 9%,var(--surface))}
+@media(max-width:600px){
+ .ms-date-trigger{min-height:49px;padding:10px 12px;border-radius:13px}
+ .ms-date-trigger-icon{width:34px;height:34px;flex-basis:34px}
+ .ms-date-layer.is-open .ms-date-scrim{background:rgba(5,13,29,.48);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+ .ms-date-panel{left:10px!important;right:10px!important;top:auto!important;bottom:max(10px,env(safe-area-inset-bottom));width:auto!important;max-width:none;max-height:min(82dvh,700px);padding:16px 15px max(14px,env(safe-area-inset-bottom));border-radius:24px;transform-origin:bottom center;animation:msDateSheetIn .23s cubic-bezier(.2,.8,.2,1) both}
+ @keyframes msDateSheetIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+ .ms-date-panel:before{content:"";display:block;width:38px;height:4px;margin:0 auto 14px;border-radius:8px;background:color-mix(in srgb,var(--muted) 34%,var(--line))}
+ .ms-date-selected-label{font-size:19px}
+ .ms-date-nav{width:38px;height:38px;border-radius:11px}
+ .ms-date-month-row{margin-bottom:12px;padding:11px 12px}
+ .ms-date-month-title{font-size:12px}
+ .ms-date-weekdays,.ms-date-days{gap:5px}
+ .ms-date-weekday{min-height:29px;font-size:9px}
+ .ms-date-day{border-radius:12px;font-size:13px}
+ .ms-date-day.is-today:not(.is-selected):after{bottom:5px}
+ .ms-date-footer{margin-top:14px;padding-top:13px}
+ .ms-date-footer-note{font-size:9px}
+ .ms-date-footer-button{min-height:40px;padding:9px 13px;font-size:10px;border-radius:11px}
+}
+@media(prefers-reduced-motion:reduce){.ms-date-panel,.ms-date-day,.ms-date-nav,.ms-date-trigger,.ms-date-trigger-icon{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -5459,7 +5529,7 @@ function msCloseSelect(restoreFocus=false){
  if(restoreFocus&&trigger?.isConnected)requestAnimationFrame(()=>trigger.focus({preventScroll:true}));
 }
 function msInitCustomSelects(){
- msEnsureSelectLayer();msEnhanceSelects(document);
+ msEnsureSelectLayer();msEnhanceSelects(document);msEnhanceDateInputs(document);
  document.addEventListener('change',e=>{if(e.target instanceof HTMLSelectElement)msSelectSync(e.target)},true);
  document.addEventListener('invalid',e=>{
   const select=e.target;
@@ -5474,6 +5544,7 @@ function msInitCustomSelects(){
  msSelectObserver=new MutationObserver(records=>{
   records.forEach(record=>{
    if(record.type==='attributes'){
+    if(record.target instanceof HTMLInputElement&&record.target.type==='date'){msDateSync(record.target);if(msActiveDateInput===record.target)msRenderDatePicker();}
     if(record.target instanceof HTMLSelectElement)msSelectSync(record.target);
     else if(record.target instanceof HTMLOptionElement){
      const owner=record.target.closest('select');if(owner){msSelectSync(owner);if(msActiveSelect===owner)msRenderSelectOptions();}
@@ -5485,14 +5556,189 @@ function msInitCustomSelects(){
     record.addedNodes.forEach(node=>{
      if(node.nodeType!==Node.ELEMENT_NODE)return;
      if(node instanceof HTMLSelectElement)msEnhanceSelect(node);
-     msEnhanceSelects(node);
+     msEnhanceSelects(node);msEnhanceDateInputs(node);
     });
    }
   });
  });
  [$('#content'),$('#modalBody')].filter(Boolean).forEach(root=>{
-  msSelectObserver.observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled','label','value']});
+  msSelectObserver.observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled','label','value','min','max','readonly','required','step']});
  });
+}
+
+
+/* Calendário personalizado global: mantém o input[type=date] original
+   no formulário para preservar FormData, validação e sincronização. */
+let msDateLayer=null,msActiveDateInput=null,msDateView=null;
+const MS_DATE_MONTHS=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const MS_DATE_WEEKDAYS=['SEG','TER','QUA','QUI','SEX','SÁB','DOM'];
+function msDateParse(value){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(String(value||'')))return null;
+ const parts=String(value).split('-').map(Number),date=new Date(parts[0],parts[1]-1,parts[2]);
+ return date.getFullYear()===parts[0]&&date.getMonth()===parts[1]-1&&date.getDate()===parts[2]?date:null;
+}
+function msDateISO(date){return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0')}
+function msDateLabel(value,short=false){
+ const date=msDateParse(value);if(!date)return 'Selecione uma data';
+ return new Intl.DateTimeFormat('pt-BR',short?{day:'2-digit',month:'short',year:'numeric'}:{day:'numeric',month:'long',year:'numeric'}).format(date);
+}
+function msDateFieldLabel(input){
+ const field=input.closest('.field'),label=field?.querySelector(':scope > label');
+ if(label){const txt=label.textContent.replace(/\s+/g,' ').trim();if(txt)return txt}
+ return input.getAttribute('aria-label')||input.name||'Data';
+}
+function msDateSync(input){
+ if(!(input instanceof HTMLInputElement)||input.type!=='date')return;
+ const trigger=input.closest('.ms-date-shell')?.querySelector('.ms-date-trigger');if(!trigger)return;
+ const value=trigger.querySelector('.ms-date-trigger-value');
+ const hasValue=!!msDateParse(input.value);
+ if(value){value.textContent=hasValue?msDateLabel(input.value,true):'Selecione uma data';value.classList.toggle('is-empty',!hasValue)}
+ const fieldLabel=msDateFieldLabel(input);
+ trigger.disabled=input.disabled||input.readOnly;
+ trigger.setAttribute('aria-label',fieldLabel+': '+(hasValue?msDateLabel(input.value):'Selecione uma data'));
+ trigger.setAttribute('aria-expanded',String(msActiveDateInput===input&&!!msDateLayer?.classList.contains('is-open')));
+ if(input.required)trigger.setAttribute('aria-required','true');else trigger.removeAttribute('aria-required');
+}
+function msEnhanceDateInput(input){
+ if(!(input instanceof HTMLInputElement)||input.type!=='date'||input.dataset.msCustomDate==='true')return;
+ input.dataset.msCustomDate='true';
+ const shell=document.createElement('div');shell.className='ms-date-shell';
+ const parent=input.parentNode;if(!parent)return;
+ if(input.style.width)shell.style.width=input.style.width;else shell.style.width='100%';
+ parent.insertBefore(shell,input);shell.appendChild(input);
+ input.classList.add('ms-date-native');input.tabIndex=-1;
+ const trigger=document.createElement('button');trigger.type='button';trigger.className='ms-date-trigger';trigger.setAttribute('aria-haspopup','dialog');
+ trigger.innerHTML='<span class="ms-date-trigger-copy"><span class="ms-date-trigger-value"></span><span class="ms-date-trigger-caption">TOQUE PARA ABRIR O CALENDÁRIO</span></span><span class="ms-date-trigger-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg></span>';
+ trigger.addEventListener('click',()=>{if(input.disabled||input.readOnly)return;if(msActiveDateInput===input&&msDateLayer?.classList.contains('is-open'))msCloseDatePicker(true);else msOpenDatePicker(input)});
+ shell.appendChild(trigger);msDateSync(input);
+}
+function msEnhanceDateInputs(root=document){
+ const inputs=root instanceof HTMLInputElement?[root]:Array.from(root.querySelectorAll?.('input[type="date"]')||[]);
+ inputs.forEach(msEnhanceDateInput);
+}
+function msEnsureDateLayer(){
+ if(msDateLayer)return;
+ msDateLayer=document.createElement('div');msDateLayer.className='ms-date-layer';msDateLayer.id='msDateLayer';msDateLayer.setAttribute('aria-hidden','true');
+ msDateLayer.innerHTML=
+  '<div class="ms-date-scrim"></div><section class="ms-date-panel" role="dialog" aria-modal="true" aria-label="Selecionar data">'+
+   '<header class="ms-date-heading"><div class="ms-date-heading-copy"><span class="ms-date-kicker">CALENDÁRIO ACADÊMICO</span><strong class="ms-date-selected-label" id="msDateSelectedLabel">Selecione uma data</strong></div><div class="ms-date-heading-actions"><button type="button" class="ms-date-nav" data-ms-date-shift="-1" aria-label="Mês anterior"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="ms-date-nav" data-ms-date-shift="1" aria-label="Próximo mês"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div></header>'+
+   '<div class="ms-date-month-row"><strong class="ms-date-month-title" id="msDateMonthTitle"></strong><span class="ms-date-month-hint">ESC para fechar</span></div>'+
+   '<div class="ms-date-weekdays" id="msDateWeekdays"></div><div class="ms-date-days" id="msDateDays"></div>'+
+   '<footer class="ms-date-footer"><span class="ms-date-footer-note">Datas no formato local<br>do seu calendário.</span><div class="ms-date-footer-actions"><button type="button" class="ms-date-footer-button" data-ms-date-clear>Limpar</button><button type="button" class="ms-date-footer-button is-primary" data-ms-date-today>Hoje</button></div></footer>'+
+  '</section>';
+ document.body.appendChild(msDateLayer);
+ msDateLayer.addEventListener('click',e=>{
+  if(e.target===msDateLayer||e.target.classList.contains('ms-date-scrim')){msCloseDatePicker(true);return}
+  const shift=e.target.closest('[data-ms-date-shift]');
+  if(shift){msShiftDateMonth(Number(shift.dataset.msDateShift));return}
+  if(e.target.closest('[data-ms-date-clear]')){msChooseDate('');return}
+  if(e.target.closest('[data-ms-date-today]')){const now=new Date();if(msDateAllowed(msDateISO(now)))msChooseDate(msDateISO(now));return}
+  const day=e.target.closest('[data-ms-date-value]');
+  if(day&&!day.disabled)msChooseDate(day.dataset.msDateValue);
+ });
+}
+function msDateAllowed(value){
+ const input=msActiveDateInput,date=msDateParse(value);if(!input||!date)return false;
+ if(input.min&&value<input.min)return false;
+ if(input.max&&value>input.max)return false;
+ const step=Number(input.step);
+ if(Number.isFinite(step)&&step>1){
+  const base=msDateParse(input.min)||new Date(1970,0,1);
+  const diff=Math.round((date-base)/86400000);
+  if(diff%step!==0)return false;
+ }
+ return true;
+}
+function msDateMonthReachable(year,month){
+ const input=msActiveDateInput;if(!input)return true;
+ const first=msDateISO(new Date(year,month,1)),last=msDateISO(new Date(year,month+1,0));
+ return !(input.min&&last<input.min)&&!(input.max&&first>input.max);
+}
+function msRenderDatePicker(){
+ if(!msActiveDateInput||!msDateLayer)return;
+ const input=msActiveDateInput,year=msDateView.year,month=msDateView.month;
+ msDateLayer.querySelector('#msDateSelectedLabel').textContent=msDateParse(input.value)?msDateLabel(input.value):'Escolha o dia do compromisso';
+ msDateLayer.querySelector('#msDateMonthTitle').textContent=MS_DATE_MONTHS[month]+' de '+year;
+ msDateLayer.querySelector('#msDateWeekdays').innerHTML=MS_DATE_WEEKDAYS.map(x=>'<span class="ms-date-weekday">'+x+'</span>').join('');
+ const firstWeekday=(new Date(year,month,1).getDay()+6)%7,daysInMonth=new Date(year,month+1,0).getDate(),today=msDateISO(new Date()),selected=input.value;
+ let html='';
+ for(let i=0;i<42;i++){
+  const dayNumber=i-firstWeekday+1,inside=dayNumber>=1&&dayNumber<=daysInMonth;
+  if(!inside){html+='<span aria-hidden="true"></span>';continue}
+  const dateValue=msDateISO(new Date(year,month,dayNumber)),classes=['ms-date-day'];
+  if(dateValue===selected)classes.push('is-selected');
+  if(dateValue===today)classes.push('is-today');
+  const disabled=!msDateAllowed(dateValue);
+  html+='<button type="button" class="'+classes.join(' ')+'" data-ms-date-value="'+dateValue+'" aria-label="'+dayNumber+' de '+MS_DATE_MONTHS[month]+' de '+year+'" aria-pressed="'+String(dateValue===selected)+'"'+(disabled?' disabled':'')+'>'+dayNumber+'</button>';
+ }
+ msDateLayer.querySelector('#msDateDays').innerHTML=html;
+ const prev=msDateLayer.querySelector('[data-ms-date-shift="-1"]'),next=msDateLayer.querySelector('[data-ms-date-shift="1"]');
+ prev.disabled=!msDateMonthReachable(year,month-1);next.disabled=!msDateMonthReachable(year,month+1);
+ const clear=msDateLayer.querySelector('[data-ms-date-clear]');clear.disabled=input.required||!input.value;clear.style.opacity=clear.disabled?'.4':'1';
+}
+function msPositionDatePicker(){
+ if(!msDateLayer||!msActiveDateInput||!msDateLayer.classList.contains('is-open'))return;
+ const panel=msDateLayer.querySelector('.ms-date-panel');
+ if(window.matchMedia('(max-width:600px)').matches)return;
+ const trigger=msActiveDateInput.closest('.ms-date-shell')?.querySelector('.ms-date-trigger'),rect=trigger?.getBoundingClientRect();if(!rect)return;
+ const width=Math.min(370,Math.max(310,rect.width));panel.style.width=width+'px';
+ panel.style.left=Math.max(12,Math.min(rect.left,window.innerWidth-width-12))+'px';panel.style.right='auto';panel.style.bottom='auto';panel.style.top=Math.min(rect.bottom+8,window.innerHeight-50)+'px';
+ requestAnimationFrame(()=>{
+  if(!msDateLayer?.classList.contains('is-open'))return;
+  const height=panel.getBoundingClientRect().height;let top=rect.bottom+8;
+  if(top+height>window.innerHeight-12&&rect.top-height-8>=12)top=rect.top-height-8;
+  else top=Math.max(12,Math.min(top,window.innerHeight-height-12));
+  panel.style.top=top+'px';
+ });
+}
+function msOpenDatePicker(input){
+ if(!input||input.disabled||input.readOnly)return;
+ msEnsureDateLayer();msActiveDateInput=input;
+ const selected=msDateParse(input.value)||new Date();
+ msDateView={year:selected.getFullYear(),month:selected.getMonth()};
+ msRenderDatePicker();msDateLayer.classList.add('is-open');msDateLayer.setAttribute('aria-hidden','false');
+ const trigger=input.closest('.ms-date-shell')?.querySelector('.ms-date-trigger');trigger?.setAttribute('aria-expanded','true');
+ msPositionDatePicker();document.body.classList.add('ms-date-picker-open');
+}
+function msChooseDate(value){
+ const input=msActiveDateInput;if(!input)return;
+ if(value&&!msDateAllowed(value))return;
+ const previous=input.value;input.value=value;
+ if(previous!==value){
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+  input.dispatchEvent(new Event('change',{bubbles:true}));
+ }
+ msDateSync(input);msCloseDatePicker(true);
+}
+function msCloseDatePicker(restoreFocus=false){
+ if(!msDateLayer)return;
+ const input=msActiveDateInput,trigger=input?.closest('.ms-date-shell')?.querySelector('.ms-date-trigger');
+ msDateLayer.classList.remove('is-open');msDateLayer.setAttribute('aria-hidden','true');document.body.classList.remove('ms-date-picker-open');
+ trigger?.setAttribute('aria-expanded','false');msActiveDateInput=null;
+ if(restoreFocus&&trigger?.isConnected)requestAnimationFrame(()=>trigger.focus({preventScroll:true}));
+}
+function msInitCustomDates(){
+ msEnhanceDateInputs(document);
+ document.addEventListener('change',e=>{if(e.target instanceof HTMLInputElement&&e.target.type==='date')msDateSync(e.target)},true);
+ document.addEventListener('invalid',e=>{
+  const input=e.target;
+  if(!(input instanceof HTMLInputElement)||input.type!=='date'||input.dataset.msCustomDate!=='true')return;
+  e.preventDefault();requestAnimationFrame(()=>{msOpenDatePicker(input);input.closest('.ms-date-shell')?.querySelector('.ms-date-trigger')?.focus({preventScroll:true})});
+ },true);
+ document.addEventListener('reset',e=>{setTimeout(()=>{(e.target.querySelectorAll?.('input[type="date"]')||[]).forEach(msDateSync)},0)},true);
+ document.addEventListener('keydown',e=>{
+  if(!msDateLayer?.classList.contains('is-open'))return;
+  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();msCloseDatePicker(true);return}
+  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)&&e.target.classList.contains('ms-date-day')){
+   const n=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:e.key==='ArrowUp'?-7:7;
+   const current=msDateParse(e.target.dataset.msDateValue);if(!current)return;
+   const next=new Date(current);next.setDate(next.getDate()+n);
+   const candidate=msDateLayer.querySelector('[data-ms-date-value="'+msDateISO(next)+'"]:not(:disabled)');
+   if(candidate){e.preventDefault();candidate.focus()}
+  }
+ });
+ window.addEventListener('resize',msPositionDatePicker,{passive:true});
+ document.addEventListener('scroll',msPositionDatePicker,true);
 }
 
 msInitCustomSelects();
