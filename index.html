@@ -2154,6 +2154,62 @@ body.dark .ms-select-option.is-selected{background:color-mix(in srgb,var(--blue)
  .ms-select-panel{animation:none!important}
 }
 </style>
+<style id="ms-cloud-choice-dialog">
+.ms-cloud-choice-backdrop{position:fixed;inset:0;z-index:12000;display:grid;place-items:center;padding:22px;background:rgba(9,19,38,.58);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease}
+.ms-cloud-choice-backdrop.is-open{opacity:1;visibility:visible}
+.ms-cloud-choice-backdrop.is-closing{opacity:0;pointer-events:none}
+.ms-cloud-choice-panel{width:min(520px,100%);max-height:min(88dvh,720px);overflow:auto;padding:25px;border:1px solid color-mix(in srgb,var(--blue) 16%,var(--line));border-radius:25px;background:var(--surface);color:var(--ink);box-shadow:0 28px 90px rgba(4,17,42,.3);transform:translateY(12px) scale(.985);transition:transform .24s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain}
+.ms-cloud-choice-backdrop.is-open .ms-cloud-choice-panel{transform:translateY(0) scale(1)}
+.ms-cloud-choice-head{display:flex;align-items:flex-start;gap:15px}
+.ms-cloud-choice-mark{display:grid;place-items:center;flex:0 0 50px;width:50px;height:50px;border:1px solid color-mix(in srgb,var(--blue) 18%,var(--line));border-radius:16px;background:linear-gradient(145deg,color-mix(in srgb,var(--blue) 13%,var(--surface)),color-mix(in srgb,var(--blue2) 8%,var(--surface)));color:var(--blue)}
+.ms-cloud-choice-mark svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ms-cloud-choice-heading{min-width:0;flex:1}
+.ms-cloud-choice-kicker{display:block;margin:1px 0 6px;color:var(--blue);font-size:8px;font-weight:850;letter-spacing:1.45px;text-transform:uppercase}
+.ms-cloud-choice-title{margin:0;color:var(--ink);font:800 clamp(19px,3vw,23px)/1.2 "Plus Jakarta Sans","DM Sans",sans-serif;letter-spacing:-.8px}
+.ms-cloud-choice-message{margin:11px 0 18px;color:var(--muted);font-size:12px;line-height:1.7}
+.ms-cloud-choice-compare{display:grid;grid-template-columns:minmax(0,1fr) 27px minmax(0,1fr);align-items:stretch;gap:9px;margin:0 0 15px}
+.ms-cloud-choice-card{display:flex;align-items:center;gap:10px;min-width:0;padding:13px 12px;border:1px solid var(--line);border-radius:15px;background:color-mix(in srgb,var(--bg) 58%,var(--surface))}
+.ms-cloud-choice-card-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:11px;background:var(--soft);color:var(--blue)}
+.ms-cloud-choice-card-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ms-cloud-choice-card-copy{display:grid;gap:3px;min-width:0}
+.ms-cloud-choice-card-copy strong{color:var(--ink);font-size:10px;font-weight:800;line-height:1.35}
+.ms-cloud-choice-card-copy small{color:var(--muted);font-size:8px;line-height:1.45}
+.ms-cloud-choice-compare-link{display:grid;place-items:center;color:var(--blue);font-size:17px;font-weight:700}
+.ms-cloud-choice-note{display:flex;align-items:flex-start;gap:9px;margin:0;padding:11px 12px;border:1px solid color-mix(in srgb,var(--blue) 15%,var(--line));border-radius:13px;background:color-mix(in srgb,var(--blue) 5%,var(--surface));color:var(--muted);font-size:9px;line-height:1.6}
+.ms-cloud-choice-note svg{flex:0 0 15px;width:15px;height:15px;margin-top:1px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ms-cloud-choice-note strong{color:var(--ink)}
+.ms-cloud-choice-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+.ms-cloud-choice-actions .btn{min-height:43px;padding:11px 15px;border-radius:12px;font-size:10px}
+.ms-cloud-choice-secondary{border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+.ms-cloud-choice-secondary:hover{border-color:color-mix(in srgb,var(--blue) 34%,var(--line));background:var(--soft);color:var(--blue)}
+.ms-cloud-choice-primary{border:1px solid transparent;background:linear-gradient(115deg,var(--button-primary,var(--blue)),var(--button-secondary,var(--blue2)));color:#fff;box-shadow:0 7px 18px color-mix(in srgb,var(--blue) 22%,transparent)}
+.ms-cloud-choice-primary:hover{filter:brightness(1.04);transform:translateY(-1px);box-shadow:0 10px 22px color-mix(in srgb,var(--blue) 26%,transparent)}
+body.dark .ms-cloud-choice-panel{box-shadow:0 28px 90px rgba(0,0,0,.55)}
+body.dark .ms-cloud-choice-card{background:color-mix(in srgb,var(--bg) 66%,var(--surface))}
+@media(max-width:600px){
+ .ms-cloud-choice-backdrop{display:flex;align-items:flex-end;padding:0;background:rgba(5,12,25,.58)}
+ .ms-cloud-choice-panel{width:100%;max-height:min(88dvh,760px);padding:19px 17px max(18px,env(safe-area-inset-bottom));border-radius:25px 25px 0 0;border-bottom:0;transform:translateY(28px);transition:transform .26s cubic-bezier(.2,.8,.2,1)}
+ .ms-cloud-choice-backdrop.is-open .ms-cloud-choice-panel{transform:translateY(0)}
+ .ms-cloud-choice-panel:before{content:"";display:block;width:38px;height:4px;margin:0 auto 16px;border-radius:9px;background:color-mix(in srgb,var(--muted) 32%,var(--line))}
+ .ms-cloud-choice-head{gap:12px}
+ .ms-cloud-choice-mark{flex-basis:43px;width:43px;height:43px;border-radius:14px}
+ .ms-cloud-choice-mark svg{width:22px;height:22px}
+ .ms-cloud-choice-title{font-size:21px}
+ .ms-cloud-choice-message{margin:10px 0 15px;font-size:11px;line-height:1.65}
+ .ms-cloud-choice-compare{grid-template-columns:1fr;gap:7px}
+ .ms-cloud-choice-compare-link{height:10px;transform:rotate(90deg);font-size:13px}
+ .ms-cloud-choice-card{padding:11px 12px;border-radius:13px}
+ .ms-cloud-choice-card-copy strong{font-size:10px}
+ .ms-cloud-choice-card-copy small{font-size:8px}
+ .ms-cloud-choice-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:15px}
+ .ms-cloud-choice-actions .btn{width:100%;min-height:47px;justify-content:center;font-size:11px}
+ .ms-cloud-choice-secondary{order:2}
+ .ms-cloud-choice-primary{order:1}
+}
+@media(prefers-reduced-motion:reduce){
+ .ms-cloud-choice-backdrop,.ms-cloud-choice-panel,.ms-cloud-choice-actions .btn{transition:none!important}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -2636,6 +2692,70 @@ async function applyCloudSnapshot(data,updatedAt=''){
   applyTheme();render();updateSidebar();
  }finally{cloudApplying=false;}
 }
+
+let msCloudChoiceFinish=null;
+function showCloudChoiceDialog(config){
+ return new Promise(resolve=>{
+  if(msCloudChoiceFinish)msCloudChoiceFinish(false);
+  const previousFocus=document.activeElement;
+  const root=document.createElement('div');
+  root.className='ms-cloud-choice-backdrop';
+  root.innerHTML=
+   '<section class="ms-cloud-choice-panel" role="alertdialog" aria-modal="true" aria-labelledby="msCloudChoiceTitle" aria-describedby="msCloudChoiceMessage">'+
+    '<header class="ms-cloud-choice-head">'+
+     '<div class="ms-cloud-choice-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 18.2h10.1a3.9 3.9 0 0 0 .4-7.8A6.2 6.2 0 0 0 6.3 9.1a4.6 4.6 0 0 0 1.2 9.1Z"/><path d="M12 11.2v7m-2.7-2.6L12 18.3l2.7-2.7"/></svg></div>'+
+     '<div class="ms-cloud-choice-heading"><span class="ms-cloud-choice-kicker" id="msCloudChoiceKicker"></span><h2 class="ms-cloud-choice-title" id="msCloudChoiceTitle"></h2></div>'+
+    '</header>'+
+    '<p class="ms-cloud-choice-message" id="msCloudChoiceMessage"></p>'+
+    '<div class="ms-cloud-choice-compare">'+
+     '<div class="ms-cloud-choice-card"><span class="ms-cloud-choice-card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><span class="ms-cloud-choice-card-copy"><strong id="msCloudChoiceLocalTitle"></strong><small id="msCloudChoiceLocalHint"></small></span></div>'+
+     '<span class="ms-cloud-choice-compare-link" aria-hidden="true">↔</span>'+
+     '<div class="ms-cloud-choice-card"><span class="ms-cloud-choice-card-icon"><svg viewBox="0 0 24 24"><path d="M6.5 18.5h11a4 4 0 0 0 .3-8A6.3 6.3 0 0 0 5.8 9a4.8 4.8 0 0 0 .7 9.5Z"/><path d="M12 12v7m-3-3 3 3 3-3"/></svg></span><span class="ms-cloud-choice-card-copy"><strong id="msCloudChoiceCloudTitle"></strong><small id="msCloudChoiceCloudHint"></small></span></div>'+
+    '</div>'+
+    '<p class="ms-cloud-choice-note"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.4c0 4.7 3.2 8 7.5 9.6 4.3-1.6 7.5-4.9 7.5-9.6V6L12 3Z"/><path d="m8.8 12.1 2.1 2.1 4.4-4.5"/></svg><span id="msCloudChoiceNote"></span></p>'+
+    '<footer class="ms-cloud-choice-actions"><button type="button" class="btn ms-cloud-choice-secondary" data-ms-cloud-choice="false"></button><button type="button" class="btn ms-cloud-choice-primary" data-ms-cloud-choice="true"></button></footer>'+
+   '</section>';
+  const set=(id,value)=>{root.querySelector('#'+id).textContent=value||''};
+  set('msCloudChoiceKicker',config.kicker||'SINCRONIZAÇÃO SEGURA');
+  set('msCloudChoiceTitle',config.title||'Escolha qual versão manter');
+  set('msCloudChoiceMessage',config.message||'Encontramos duas versões diferentes dos seus dados.');
+  set('msCloudChoiceLocalTitle',config.localTitle||'Este dispositivo');
+  set('msCloudChoiceLocalHint',config.localHint||'Dados salvos neste navegador');
+  set('msCloudChoiceCloudTitle',config.cloudTitle||'Conta Google');
+  set('msCloudChoiceCloudHint',config.cloudHint||'Cópia armazenada na nuvem');
+  set('msCloudChoiceNote',config.note||'Escolher uma versão substituirá a outra. Recomendamos manter um backup antes de continuar.');
+  root.querySelector('[data-ms-cloud-choice="false"]').textContent=config.secondaryLabel||'Manter dados locais';
+  root.querySelector('[data-ms-cloud-choice="true"]').textContent=config.primaryLabel||'Usar dados da nuvem';
+  let settled=false;
+  const finish=value=>{
+   if(settled)return;settled=true;
+   document.removeEventListener('keydown',onKey,true);
+   root.classList.add('is-closing');
+   window.setTimeout(()=>root.remove(),190);
+   if(msCloudChoiceFinish===finish)msCloudChoiceFinish=null;
+   if(previousFocus?.isConnected)requestAnimationFrame(()=>previousFocus.focus({preventScroll:true}));
+   resolve(!!value);
+  };
+  const onKey=e=>{
+   if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();finish(false);return}
+   if(e.key==='Tab'){
+    const buttons=Array.from(root.querySelectorAll('button:not(:disabled)'));
+    if(!buttons.length)return;
+    if(e.shiftKey&&document.activeElement===buttons[0]){e.preventDefault();buttons[buttons.length-1].focus()}
+    else if(!e.shiftKey&&document.activeElement===buttons[buttons.length-1]){e.preventDefault();buttons[0].focus()}
+   }
+  };
+  root.addEventListener('click',e=>{
+   const button=e.target.closest('[data-ms-cloud-choice]');
+   if(button)finish(button.dataset.msCloudChoice==='true');
+  });
+  document.body.appendChild(root);
+  msCloudChoiceFinish=finish;
+  document.addEventListener('keydown',onKey,true);
+  requestAnimationFrame(()=>{root.classList.add('is-open');root.querySelector('[data-ms-cloud-choice="true"]')?.focus({preventScroll:true})});
+ });
+}
+
 async function connectCloudForUser(user){
  if(cloudUnsubscribe){cloudUnsubscribe();cloudUnsubscribe=null;}
  cloudReady=false;lastCloudPayloadHash='';
@@ -2645,7 +2765,7 @@ async function connectCloudForUser(user){
   const localState=normalizeState(state), localHas=hasMeaningfulData(localState);
   if(!snap.exists()||!snap.data()?.state){
    if(localHas){
-    const ok=confirm('Encontramos seus dados acadêmicos neste navegador e sua conta Google ainda não tem uma cópia na nuvem. Deseja enviar os dados deste dispositivo para sua conta e ativar a sincronização?\n\nRecomendamos manter um backup exportado antes de continuar.');
+    const ok=await showCloudChoiceDialog({kicker:'PRIMEIRA SINCRONIZAÇÃO',title:'Seus dados já estão neste dispositivo',message:'Ainda não encontramos uma cópia na sua conta Google. Você pode enviar seus dados para começar a sincronização entre dispositivos ou continuar usando apenas este navegador.',localTitle:'Este dispositivo',localHint:'Seus registros acadêmicos atuais',cloudTitle:'Conta Google',cloudHint:'Ainda sem uma cópia salva',note:'Seus dados locais serão preservados. Recomendamos exportar um backup antes de iniciar a sincronização.',primaryLabel:'Enviar para minha conta',secondaryLabel:'Continuar sem sincronizar'});
     if(!ok){cloudSyncMessage='Conta conectada, mas a migração não foi autorizada. Seus dados continuam neste dispositivo.';updateAuthButton();setStorageStatus('Conta conectada · migração local ainda não realizada');toast('Seus dados continuam neste dispositivo. Exporte um backup antes de trocar de aparelho.');return;}
    }
    await persistCloudCopy(localState);
@@ -2654,10 +2774,10 @@ async function connectCloudForUser(user){
    const localSerialized=JSON.stringify(cloudSafeState(localState)),remoteSerialized=JSON.stringify(cloudSafeState(remoteState));
    if(localHas&&localSerialized!==remoteSerialized){
     if(localStamp>remoteStamp){
-     const useLocal=confirm('Esta conta já tem dados na nuvem, mas encontramos dados locais mais recentes neste dispositivo.\n\nOK = enviar os dados locais para a nuvem.\nCancelar = baixar a cópia da nuvem para este dispositivo.');
+     const useLocal=await showCloudChoiceDialog({kicker:'SINCRONIZAÇÃO SEGURA',title:'Encontramos duas versões dos seus dados',message:'Os dados salvos neste dispositivo são mais recentes do que a cópia da sua conta Google. Escolha qual versão deseja manter para continuar.',localTitle:'Este dispositivo',localHint:'Versão local mais recente',cloudTitle:'Conta Google',cloudHint:'Cópia atualmente na nuvem',note:'A versão escolhida substituirá a outra cópia. Se possível, exporte um backup antes de continuar.',primaryLabel:'Enviar dados locais',secondaryLabel:'Baixar dados da nuvem'});
      if(useLocal)await persistCloudCopy(localState);else await applyCloudSnapshot(remote,remote.updatedAt);
     }else{
-     const useCloud=confirm('Esta conta já possui dados na nuvem e eles são diferentes dos dados deste dispositivo.\n\nOK = carregar a cópia da nuvem neste dispositivo.\nCancelar = manter os dados locais sem ativar a sincronização agora.');
+     const useCloud=await showCloudChoiceDialog({kicker:'SINCRONIZAÇÃO SEGURA',title:'As cópias dos seus dados estão diferentes',message:'A conta Google possui uma versão diferente da que está salva neste dispositivo. Você pode carregar a cópia da nuvem ou manter os dados locais e pausar a sincronização por enquanto.',localTitle:'Este dispositivo',localHint:'Dados locais deste navegador',cloudTitle:'Conta Google',cloudHint:'Versão salva na nuvem',note:'Manter os dados locais não enviará nada à nuvem. A sincronização ficará pausada para evitar que uma versão substitua a outra sem sua escolha.',primaryLabel:'Baixar dados da nuvem',secondaryLabel:'Manter dados locais'});
      if(!useCloud){cloudSyncMessage='Sincronização pausada porque as cópias local e da nuvem são diferentes.';updateAuthButton();setStorageStatus('Conflito de dados · sincronização pausada para evitar perda');toast('Os dados locais foram preservados. Faça um backup antes de escolher qual cópia usar.');return;}
      await applyCloudSnapshot(remote,remote.updatedAt);
     }
