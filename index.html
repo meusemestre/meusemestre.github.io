@@ -2210,6 +2210,99 @@ body.dark .ms-cloud-choice-card{background:color-mix(in srgb,var(--bg) 66%,var(-
  .ms-cloud-choice-backdrop,.ms-cloud-choice-panel,.ms-cloud-choice-actions .btn{transition:none!important}
 }
 </style>
+<style id="meu-semestre-progressao-academica">
+.ms-progress-dashboard{display:grid;grid-template-columns:minmax(180px,1fr) auto auto auto;align-items:center;gap:19px;margin:0 0 18px;padding:17px 19px;border:1px solid color-mix(in srgb,var(--blue) 14%,var(--line));border-radius:17px;background:linear-gradient(110deg,color-mix(in srgb,var(--blue) 7%,var(--surface)),var(--surface) 58%);box-shadow:0 8px 24px rgba(22,45,85,.035)}
+.ms-progress-dashboard-main{display:grid;gap:5px;min-width:0}
+.ms-progress-dashboard-kicker{font-size:8px;font-weight:850;letter-spacing:1.35px;color:var(--blue)}
+.ms-progress-dashboard-main>strong{font-size:13px;font-weight:800;color:var(--ink)}
+.ms-progress-dashboard-main>small,.ms-progress-dashboard-stat>small{font-size:9px;color:var(--muted)}
+.ms-progress-dashboard-track{height:6px;overflow:hidden;border-radius:99px;background:var(--line);max-width:330px}
+.ms-progress-dashboard-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--blue),var(--blue2));transition:width .45s ease}
+.ms-progress-dashboard-stat{display:grid;gap:4px;white-space:nowrap}
+.ms-progress-dashboard-stat strong{font-size:14px;font-weight:850;letter-spacing:-.4px;color:var(--ink)}
+.ms-progress-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 180px;align-items:center;gap:28px;overflow:hidden;margin:4px 0 17px;padding:27px 30px;border-radius:22px;background:linear-gradient(118deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 15px 34px color-mix(in srgb,var(--blue) 19%,transparent)}
+.ms-progress-hero:before,.ms-progress-hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.14);border-radius:50%;pointer-events:none}
+.ms-progress-hero:before{width:300px;height:300px;right:75px;top:-205px}
+.ms-progress-hero:after{width:220px;height:220px;right:-95px;bottom:-165px}
+.ms-progress-hero-copy,.ms-progress-total{position:relative;z-index:1}
+.ms-progress-eyebrow{display:flex;align-items:center;gap:8px;font-size:8px;font-weight:850;letter-spacing:1.5px;color:rgba(255,255,255,.85)}
+.ms-progress-eyebrow i{width:7px;height:7px;border-radius:50%;background:#8ff0c4;box-shadow:0 0 0 4px rgba(143,240,196,.15)}
+.ms-progress-hero-copy h2{margin:13px 0 0;font:850 34px/1.08 "Plus Jakarta Sans","DM Sans",sans-serif;letter-spacing:-1.4px}
+.ms-progress-hero-copy>strong{display:block;margin-top:5px;font-size:13px;color:rgba(255,255,255,.95)}
+.ms-progress-hero-copy p{max-width:480px;margin:8px 0 17px;font-size:10px;line-height:1.6;color:rgba(255,255,255,.82)}
+.ms-progress-level-track{height:8px;max-width:480px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.22)}
+.ms-progress-level-track span{display:block;height:100%;border-radius:inherit;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.24);transition:width .5s ease}
+.ms-progress-level-foot{display:flex;justify-content:space-between;gap:12px;max-width:480px;margin-top:7px;font-size:8px;color:rgba(255,255,255,.82)}
+.ms-progress-level-foot b{font-weight:800;color:#fff}
+.ms-progress-total{display:grid;justify-items:center;gap:4px;padding:17px 10px;border:1px solid rgba(255,255,255,.2);border-radius:18px;background:rgba(255,255,255,.11);backdrop-filter:blur(8px)}
+.ms-progress-total-icon{display:grid;place-items:center;width:37px;height:37px;margin-bottom:3px;border-radius:12px;background:rgba(255,255,255,.16)}
+.ms-progress-total-icon svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linejoin:round}
+.ms-progress-total small{font-size:7px;font-weight:850;letter-spacing:1px;color:rgba(255,255,255,.78)}
+.ms-progress-total strong{font-size:29px;line-height:1.1;font-weight:850;letter-spacing:-1px}
+.ms-progress-total b{font-size:9px;color:rgba(255,255,255,.8)}
+.ms-progress-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:17px}
+.ms-progress-metric{display:grid;align-content:start;gap:5px;min-width:0;padding:15px;border:1px solid var(--line);border-radius:15px;background:var(--surface);box-shadow:0 5px 18px rgba(22,45,85,.025)}
+.ms-progress-metric-icon{display:grid;place-items:center;width:31px;height:31px;margin-bottom:3px;border-radius:10px;background:var(--soft);color:var(--blue)}
+.ms-progress-metric-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ms-progress-metric-icon.tone-violet{background:color-mix(in srgb,#8b68da 12%,var(--surface));color:#8b68da}
+.ms-progress-metric-icon.tone-green{background:color-mix(in srgb,#189b75 12%,var(--surface));color:#189b75}
+.ms-progress-metric-icon.tone-amber{background:color-mix(in srgb,#d99034 13%,var(--surface));color:#c17d23}
+.ms-progress-metric>small{font-size:9px;color:var(--muted);font-weight:650}
+.ms-progress-metric>strong{font-size:22px;line-height:1.15;font-weight:850;letter-spacing:-.7px;color:var(--ink);overflow-wrap:anywhere}
+.ms-progress-metric>strong i{font-size:10px;font-style:normal;font-weight:700;color:var(--muted)}
+.ms-progress-metric>em{font-size:8px;font-style:normal;color:var(--muted)}
+.ms-progress-achievements,.ms-progress-history{margin-bottom:16px;padding:18px}
+.ms-progress-achievement-count{display:grid;place-items:center;min-width:34px;height:30px;padding:0 9px;border-radius:10px;background:var(--soft);color:var(--blue);font-size:10px;font-weight:850}
+.ms-progress-achievement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ms-progress-achievement{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:9px;padding:12px;border:1px solid var(--line);border-radius:13px;background:color-mix(in srgb,var(--bg) 42%,var(--surface));min-width:0}
+.ms-progress-achievement.is-unlocked{border-color:color-mix(in srgb,var(--blue) 23%,var(--line));background:color-mix(in srgb,var(--blue) 5%,var(--surface))}
+.ms-progress-achievement-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--soft);color:var(--muted)}
+.ms-progress-achievement.is-unlocked .ms-progress-achievement-icon{background:color-mix(in srgb,var(--blue) 13%,var(--surface));color:var(--blue)}
+.ms-progress-achievement-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ms-progress-achievement-copy{display:grid;gap:3px;min-width:0}
+.ms-progress-achievement-copy strong{font-size:10px;color:var(--ink);font-weight:800}
+.ms-progress-achievement-copy small{font-size:8px;line-height:1.45;color:var(--muted)}
+.ms-progress-achievement>b{font-size:8px;color:var(--muted);font-weight:750;white-space:nowrap}
+.ms-progress-achievement.is-unlocked>b{color:var(--blue)}
+.ms-progress-achievement-track{grid-column:2/4;height:4px;overflow:hidden;border-radius:99px;background:var(--line)}
+.ms-progress-achievement-track i{display:block;height:100%;border-radius:inherit;background:var(--blue);transition:width .45s ease}
+.ms-progress-history-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ms-progress-history-row:last-child{border-bottom:0}
+.ms-progress-history-mark{display:grid;place-items:center;flex:0 0 29px;width:29px;height:29px;border-radius:9px;background:color-mix(in srgb,#159b75 11%,var(--surface));color:#159b75}
+.ms-progress-history-mark svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ms-progress-history-copy{display:grid;gap:3px;flex:1;min-width:0}
+.ms-progress-history-copy strong{font-size:9px;color:var(--ink);font-weight:750}
+.ms-progress-history-copy small{font-size:8px;color:var(--muted)}
+.ms-progress-history-row>b{font-size:10px;color:var(--blue);white-space:nowrap}
+.ms-progress-empty{padding:17px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:9px;line-height:1.6}
+.ms-progress-footnote{margin:0 2px 18px;color:var(--muted);font-size:8px;line-height:1.6}
+@media(max-width:900px){.ms-progress-dashboard{grid-template-columns:minmax(0,1fr) auto auto;gap:12px}.ms-progress-dashboard>.btn{grid-column:1/-1;justify-self:start}.ms-progress-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .ms-progress-dashboard{grid-template-columns:minmax(0,1fr) auto;gap:12px;margin-bottom:14px;padding:14px;border-radius:14px}
+ .ms-progress-dashboard-main{grid-column:1/-1}
+ .ms-progress-dashboard-stat{white-space:normal}
+ .ms-progress-dashboard-stat strong{font-size:12px}
+ .ms-progress-dashboard>.btn{grid-column:1/-1;width:100%;justify-content:center}
+ .ms-progress-hero{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:2px;padding:20px 18px;border-radius:19px}
+ .ms-progress-hero-copy h2{font-size:30px}
+ .ms-progress-total{grid-template-columns:37px 1fr auto auto;justify-items:start;align-items:center;gap:8px;padding:10px 12px}
+ .ms-progress-total-icon{width:33px;height:33px;margin:0}
+ .ms-progress-total small{font-size:7px}
+ .ms-progress-total strong{font-size:20px}
+ .ms-progress-metrics{gap:8px}
+ .ms-progress-metric{padding:12px;gap:4px;border-radius:13px}
+ .ms-progress-metric>strong{font-size:19px}
+ .ms-progress-achievements,.ms-progress-history{padding:14px;border-radius:15px}
+ .ms-progress-achievement-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+ .ms-progress-achievement{grid-template-columns:35px minmax(0,1fr) auto;gap:8px;padding:10px}
+ .ms-progress-achievement-icon{width:34px;height:34px}
+ .ms-progress-achievement-copy strong{font-size:9px}
+ .ms-progress-achievement-copy small{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .ms-progress-dashboard-track i,.ms-progress-level-track span,.ms-progress-achievement-track i{transition:none!important}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -2241,6 +2334,7 @@ body.dark .ms-cloud-choice-card{background:color-mix(in srgb,var(--bg) 66%,var(-
  <div class="nav-group">
   <button type="button" class="nav-group-toggle" data-group-toggle="estudos" aria-expanded="false" aria-controls="nav-group-estudos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Estudos</span><svg class="nav-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
   <div class="nav-group-items" id="nav-group-estudos" data-nav-group="estudos" hidden>
+   <button class="nav-item" data-page="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.6 9l6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6-4.4-4.2 6-.8L12 3.5Z"/></svg>Jornada acadêmica</button>
    <button class="nav-item" data-page="study"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Tempo de estudo</button>
    <button class="nav-item" data-page="flashcards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="14" height="16" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12M8 10h6M8 14h6"/></svg>Flashcards</button>
   </div>
@@ -2510,7 +2604,7 @@ const fmtDate=s=>s?new Date(`${s}T12:00:00`).toLocaleDateString('pt-BR'):'—';
 const isoMonth=(d)=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
 const monthName=d=>d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
 const dayNames=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
-const initial=()=>({version:3,profile:{name:'',institution:'',course:'',modality:'',campus:'',shift:'',period:'',startDate:'',expectedEnd:'',photo:''},settings:{theme:'system',palette:'blue',minGrade:'',attendanceLimit:'',dateFormat:'dd/mm/yyyy',timeFormat:'24h',onboardingCompleted:false},notificationCenter:{read:{},dismissed:{},notified:{},initialized:false,preferences:{tasks:true,assessments:true,classes:true,events:true,personalEvents:true,attendance:true,flashcards:true,studyGoal:false,browser:false}},semesters:[],activeSemesterId:null,subjects:[],schedules:[],tasks:[],grades:[],attendance:[],events:[],materials:[],documents:[],flashcards:{decks:[],reviewLog:[],sessions:[],settings:{dailyGoalCards:20}},planner:{settings:{dailyMinutes:90,sessionMinutes:45,availableStart:'17:00',availableEnd:'21:00',days:[1,2,3,4,5,6],includeFlashcards:true,includeExamPrep:true},items:[],lastGeneratedAt:''},dashboard:{},study:{mode:'free',sessions:[],active:null,settings:{focusMinutes:25,shortBreakMinutes:5,longBreakMinutes:15,cycles:4,dailyGoalMinutes:90}}});
+const initial=()=>({version:3,profile:{name:'',institution:'',course:'',modality:'',campus:'',shift:'',period:'',startDate:'',expectedEnd:'',photo:''},settings:{theme:'system',palette:'blue',minGrade:'',attendanceLimit:'',dateFormat:'dd/mm/yyyy',timeFormat:'24h',onboardingCompleted:false},notificationCenter:{read:{},dismissed:{},notified:{},initialized:false,preferences:{tasks:true,assessments:true,classes:true,events:true,personalEvents:true,attendance:true,flashcards:true,studyGoal:false,browser:false}},semesters:[],activeSemesterId:null,subjects:[],schedules:[],tasks:[],grades:[],attendance:[],events:[],materials:[],documents:[],flashcards:{decks:[],reviewLog:[],sessions:[],settings:{dailyGoalCards:20}},planner:{settings:{dailyMinutes:90,sessionMinutes:45,availableStart:'17:00',availableEnd:'21:00',days:[1,2,3,4,5,6],includeFlashcards:true,includeExamPrep:true},items:[],lastGeneratedAt:''},dashboard:{},progression:{totalXP:0,awardedKeys:[],events:[],unlockedAchievements:[],historyImported:false},study:{mode:'free',sessions:[],active:null,settings:{focusMinutes:25,shortBreakMinutes:5,longBreakMinutes:15,cycles:4,dailyGoalMinutes:90}}});
 let state=initial(),db=null,currentPage='dashboard',searchTerm='',calendarCursor=new Date(new Date().getFullYear(),new Date().getMonth(),1),calendarSelected=todayISO(),calendarView='month',calendarFilter='all',activeFilter='all',scheduleView='week',saveQueue=Promise.resolve(),localStorageWorks=false,persistentGranted=null,currentUser=null,cloudReady=false,cloudUnsubscribe=null,cloudSaveQueue=Promise.resolve(),cloudApplying=false,lastCloudPayloadHash='',studyTicker=null,authObserverStarted=false,authActionInProgress=false,authStateResolved=false,localDataLoaded=false,pendingAuthUser=null,lastAuthUid=undefined,cloudSyncMessage='Nenhuma conta conectada.',activeDocumentId=null,activeDocPageIndex=0,documentSaveTimer=null,documentSaveBusy=false,documentSavedRange=null,documentPaginationRunning=false;
 /* Meu Semestre 3.5 — módulo Flashcards */
 let plannerSelectedDate=todayISO(),plannerWeekOffset=0;
@@ -2542,7 +2636,7 @@ function flashcardBackToLibrary(){flashcardsView='library';activeFlashcardDeckId
 function flashcardShuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function startFlashcardSession(deckId,mode='due'){const deck=flashcardDeck(deckId);if(!deck)return;const all=(deck.cards||[]).map(c=>({...c,deckId:deck.id,deckTitle:deck.title}));let queue=mode==='due'?all.filter(flashcardIsDue):all;if(!queue.length){toast(mode==='due'?'Você está em dia com as revisões deste baralho.':'Adicione cartões para começar a estudar.');return}flashcardStudyQueue=flashcardShuffle(queue);flashcardStudyIndex=0;flashcardRevealed=false;flashcardSelectedOption=null;flashcardSessionStartedAt=Date.now();flashcardSessionStats={reviewed:0,again:0,hard:0,good:0,easy:0,correct:0,skipped:0,deckId:deck.id};flashcardsView='study';render();trackAnalyticsEvent('flashcard_session_started',{mode})}
 function activeStudyCard(){const entry=flashcardStudyQueue[flashcardStudyIndex];if(!entry)return null;const deck=flashcardDeck(entry.deckId);return (deck?.cards||[]).find(c=>c.id===entry.id)||null}
-function finishFlashcardSession(){if(!flashcardSessionStats)return;const s=flashcardSessionStats,duration=Math.max(0,Math.round((Date.now()-(flashcardSessionStartedAt||Date.now()))/1000));ensureFlashcards().sessions.unshift({id:uid(),deckId:s.deckId,reviewedAt:new Date().toISOString(),durationSeconds:duration,reviewed:s.reviewed,again:s.again,hard:s.hard,good:s.good,easy:s.easy,correct:s.correct,skipped:s.skipped});ensureFlashcards().sessions=ensureFlashcards().sessions.slice(0,250);save();flashcardSessionStats={...s,durationSeconds:duration};flashcardsView='summary';render();trackAnalyticsEvent('flashcard_session_completed',{reviewed:s.reviewed})}
+function finishFlashcardSession(){if(!flashcardSessionStats)return;const s=flashcardSessionStats,duration=Math.max(0,Math.round((Date.now()-(flashcardSessionStartedAt||Date.now()))/1000));const session={id:uid(),deckId:s.deckId,reviewedAt:new Date().toISOString(),durationSeconds:duration,reviewed:s.reviewed,again:s.again,hard:s.hard,good:s.good,easy:s.easy,correct:s.correct,skipped:s.skipped};ensureFlashcards().sessions.unshift(session);ensureFlashcards().sessions=ensureFlashcards().sessions.slice(0,250);const earned=s.reviewed>=5&&awardProgressXP('flashcards:'+session.id,10,'Sessão de flashcards concluída');evaluateProgressAchievements();save();flashcardSessionStats={...s,durationSeconds:duration};flashcardsView='summary';render();trackAnalyticsEvent('flashcard_session_completed',{reviewed:s.reviewed});if(earned)toast('Revisão concluída · +10 XP')}
 function scheduleFlashcardReview(card,rating){const now=Date.now(),ease=Math.max(1.3,Number(card.easeFactor)||2.5),reps=Number(card.repetitions)||0;let interval=Math.max(0,Number(card.intervalDays)||0),nextEase=ease;
  if(rating==='again'){interval=0;card.repetitions=0;card.lapses=(+card.lapses||0)+1;card.dueAt=new Date(now+10*60*1000).toISOString();}
  else if(rating==='hard'){interval=interval<1?1:Math.max(1,Math.round(interval*1.2));nextEase=Math.max(1.3,ease-.15);card.repetitions=reps+1;card.dueAt=new Date(now+interval*86400000).toISOString();}
@@ -2606,6 +2700,12 @@ function normalizeState(data){
  merged.planner.settings={...base.planner.settings,...(data?.planner?.settings||{})};
  merged.planner.settings.days=Array.isArray(data?.planner?.settings?.days)?data.planner.settings.days.map(Number).filter(n=>n>=0&&n<=6):base.planner.settings.days.slice();
  merged.planner.items=Array.isArray(data?.planner?.items)?data.planner.items.filter(x=>x&&typeof x==='object'&&x.id&&x.date):[];
+ merged.progression={...base.progression,...(data?.progression||{})};
+ merged.progression.totalXP=Math.max(0,Math.floor(Number(merged.progression.totalXP)||0));
+ merged.progression.awardedKeys=Array.isArray(data?.progression?.awardedKeys)?data.progression.awardedKeys.filter(x=>typeof x==='string').slice(-12000):[];
+ merged.progression.events=Array.isArray(data?.progression?.events)?data.progression.events.filter(x=>x&&typeof x==='object'&&x.key).slice(-150):[];
+ merged.progression.unlockedAchievements=Array.isArray(data?.progression?.unlockedAchievements)?data.progression.unlockedAchievements.filter(x=>typeof x==='string'):[];
+ merged.progression.historyImported=!!data?.progression?.historyImported;
  return merged;
 }
 function hasMeaningfulData(d){
@@ -2920,6 +3020,8 @@ async function load(){
  maybeStartFirstRunOnboarding(hadSavedStateAtStartup);
  notificationRefreshEnabled=true;
  await refreshSmartNotifications();
+ const progressionMigrated=seedProgressionHistory(),progressionUnlocked=evaluateProgressAchievements();
+ if(progressionMigrated||progressionUnlocked)await save();
  if(!notificationTicker)notificationTicker=setInterval(()=>refreshSmartNotifications(),60000);
 }
 async function save(){
@@ -3137,19 +3239,122 @@ function maybeStartFirstRunOnboarding(hadSavedState){
  if(state.settings?.onboardingCompleted||hasMeaningfulData(state))return;
  setTimeout(()=>startOnboarding(false),450);
 }
-const navGroupPages={agenda:['calendar','schedule','tasks','planner'],academico:['semesters','subjects','grades','attendance','reports'],estudos:['study','flashcards'],biblioteca:['materials','documents']};
+const navGroupPages={agenda:['calendar','schedule','tasks','planner'],academico:['semesters','subjects','grades','attendance','reports'],estudos:['progress','study','flashcards'],biblioteca:['materials','documents']};
 let navExpandedGroups={agenda:false,academico:false,estudos:false,biblioteca:false};
 function navGroupForPage(page){return Object.keys(navGroupPages).find(group=>navGroupPages[group].includes(page))||''}
 function renderNavGroups(){
  $$('#nav [data-nav-group]').forEach(items=>{const group=items.dataset.navGroup,expanded=!!navExpandedGroups[group],toggle=$(`#nav [data-group-toggle="${group}"]`);items.hidden=!expanded;if(toggle){toggle.setAttribute('aria-expanded',String(expanded));toggle.classList.toggle('is-current',navGroupPages[group]?.includes(currentPage)||false)}});
 }
-function pageTitle(p){return ({dashboard:'Visão geral',planner:'Planejador inteligente',semesters:'Semestres',subjects:'Disciplinas',schedule:'Horários',tasks:'Atividades',calendar:'Calendário',grades:'Notas e avaliações',attendance:'Frequência',materials:'Materiais',documents:'Documentos',flashcards:'Flashcards',reports:'Central de desempenho',settings:'Configurações',study:'Tempo de estudo'})[p]||'Meu Semestre'}
+function pageTitle(p){return ({dashboard:'Visão geral',planner:'Planejador inteligente',semesters:'Semestres',subjects:'Disciplinas',schedule:'Horários',tasks:'Atividades',calendar:'Calendário',grades:'Notas e avaliações',attendance:'Frequência',materials:'Materiais',documents:'Documentos',flashcards:'Flashcards',progress:'Jornada acadêmica',reports:'Central de desempenho',settings:'Configurações',study:'Tempo de estudo'})[p]||'Meu Semestre'}
 const plusIcon='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',editIcon='<svg viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l4-.8L19.2 8a2.1 2.1 0 0 0-3-3L5 16.2 4 20Z"/></svg>',deleteIcon='<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg>',checkIcon='<svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>';
 function actionButtons(type,id){return `<div class="actions"><button class="action" data-action="edit" data-type="${type}" data-id="${id}" aria-label="Editar">${editIcon}</button><button class="action danger" data-action="delete" data-type="${type}" data-id="${id}" aria-label="Excluir">${deleteIcon}</button></div>`}
 function empty(title,desc,btnLabel,action){return `<div class="empty"><div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div><strong>${esc(title)}</strong><p>${esc(desc)}</p>${btnLabel?`<button class="btn btn-primary btn-small" data-action="${action||'add'}">${plusIcon}${esc(btnLabel)}</button>`:''}</div>`}
 function head(title,desc,buttonText='',action='',extra=''){return `<div class="page-head"><div><div class="eyebrow">Meu Semestre</div><h1>${title}</h1><p>${desc}</p></div><div class="head-actions">${extra}${buttonText?`<button class="btn btn-primary" data-action="${action}">${plusIcon}${buttonText}</button>`:''}</div></div>`}
 function metric(label,value,foot,kind=''){return `<div class="metric"><div class="metric-top"><span>${label}</span><span class="metric-icon ${kind}">${kind==='green'?checkIcon:kind==='amber'?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>':'<svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17M8 16v-5M13 16V7M18 16V9"/></svg>'}</span></div><div class="metric-value">${value}</div><div class="metric-foot">${foot}</div></div>`}
 function subjectOptions(){return getSelectSubjects()}
+
+const MS_LEVEL_XP=250;
+const MS_PROGRESS_ACHIEVEMENTS=[
+ {id:'first-task',title:'Primeiro passo',description:'Conclua sua primeira atividade.',target:1,metric:'tasks',icon:'<svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>'},
+ {id:'ten-tasks',title:'Em movimento',description:'Conclua 10 atividades acadêmicas.',target:10,metric:'tasks',icon:'<svg viewBox="0 0 24 24"><path d="M8 5h12M8 12h12M8 19h12M3 5h.01M3 12h.01M3 19h.01"/></svg>'},
+ {id:'first-hour',title:'Primeira hora',description:'Acumule uma hora de estudo registrado.',target:3600,metric:'studySeconds',icon:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'},
+ {id:'ten-hours',title:'Maratonista',description:'Acumule 10 horas de estudo registrado.',target:36000,metric:'studySeconds',icon:'<svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>'},
+ {id:'week-streak',title:'Semana consistente',description:'Estude por pelo menos 10 minutos em 7 dias consecutivos.',target:7,metric:'longestStreak',icon:'<svg viewBox="0 0 24 24"><path d="M12 3c1.8 3.1 5.5 4.3 5.5 9a5.5 5.5 0 1 1-11 0c0-2 1-3.8 2.8-5.6.2 2.2 1.2 3.1 2.7 3.6C12.8 7.4 12.5 5.2 12 3Z"/></svg>'},
+ {id:'twenty-five-reviews',title:'Memória ativa',description:'Revise 25 flashcards.',target:25,metric:'reviews',icon:'<svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 3h10a2 2 0 0 1 2 2v12M9 10h6M9 14h6"/></svg>'}
+];
+function ensureProgression(){
+ if(!state.progression||typeof state.progression!=='object')state.progression={totalXP:0,awardedKeys:[],events:[],unlockedAchievements:[],historyImported:false};
+ const p=state.progression;
+ p.totalXP=Math.max(0,Math.floor(Number(p.totalXP)||0));
+ p.awardedKeys=Array.isArray(p.awardedKeys)?p.awardedKeys:[];
+ p.events=Array.isArray(p.events)?p.events:[];
+ p.unlockedAchievements=Array.isArray(p.unlockedAchievements)?p.unlockedAchievements:[];
+ return p;
+}
+function awardProgressXP(key,amount,label){
+ const p=ensureProgression(),safeKey=String(key||''),xp=Math.max(0,Math.floor(Number(amount)||0));
+ if(!safeKey||!xp||p.awardedKeys.includes(safeKey))return false;
+ p.awardedKeys.push(safeKey);
+ if(p.awardedKeys.length>12000)p.awardedKeys=p.awardedKeys.slice(-12000);
+ p.totalXP+=xp;
+ p.events.push({id:uid(),key:safeKey,xp,label:String(label||'Atividade acadêmica'),createdAt:new Date().toISOString()});
+ p.events=p.events.slice(-150);
+ return true;
+}
+function progressionDateKey(value){
+ const date=value instanceof Date?new Date(value):new Date(value||'');
+ if(!Number.isFinite(date.getTime()))return '';
+ return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
+}
+function progressionStreaks(){
+ const sessions=(state.study?.sessions||[]).filter(x=>Number(x.seconds)>=600);
+ const keys=[...new Set(sessions.map(x=>progressionDateKey(x.startedAt||x.endedAt)).filter(Boolean))].sort();
+ const serial=key=>{const parts=key.split('-').map(Number);return Math.floor(Date.UTC(parts[0],parts[1]-1,parts[2])/86400000)};
+ let longest=0,run=0,previous=null;
+ keys.forEach(key=>{const n=serial(key);run=previous!==null&&n===previous+1?run+1:1;longest=Math.max(longest,run);previous=n;});
+ const today=progressionDateKey(new Date()),yesterday=progressionDateKey(new Date(Date.now()-86400000));
+ let current=0;
+ if(keys.includes(today)||keys.includes(yesterday)){
+  let cursor=keys.includes(today)?serial(today):serial(yesterday);
+  const set=new Set(keys.map(serial));
+  while(set.has(cursor)){current++;cursor--;}
+ }
+ return {current,longest,activeDays:keys.length};
+}
+function progressionStats(){
+ const p=ensureProgression(),sessions=state.study?.sessions||[];
+ const studySeconds=sessions.reduce((sum,x)=>sum+Math.max(0,Number(x.seconds)||0),0);
+ const doneTasks=(state.tasks||[]).filter(x=>x.status==='done').length;
+ const reviews=(state.flashcards?.reviewLog||[]).length;
+ const streak=progressionStreaks();
+ const level=Math.floor(p.totalXP/MS_LEVEL_XP)+1,levelXP=p.totalXP%MS_LEVEL_XP;
+ const names=['Começando','Em movimento','Consistente','Dedicado','Focado','Referência'];
+ const levelName=names[Math.min(names.length-1,level-1)];
+ const metrics={tasks:doneTasks,studySeconds:studySeconds,reviews:reviews,longestStreak:streak.longest};
+ const achievements=MS_PROGRESS_ACHIEVEMENTS.map(def=>{
+  const value=Number(metrics[def.metric])||0;
+  return {...def,value,percent:Math.min(100,Math.round(value/def.target*100)),unlocked:p.unlockedAchievements.includes(def.id)};
+ });
+ return {totalXP:p.totalXP,level:level,levelXP:levelXP,levelRemaining:MS_LEVEL_XP-levelXP,levelPercent:Math.round(levelXP/MS_LEVEL_XP*100),levelName:levelName,studySeconds:studySeconds,doneTasks:doneTasks,reviews:reviews,streak:streak,achievements:achievements,recent:[...p.events].slice(-8).reverse()};
+}
+function evaluateProgressAchievements(){
+ const p=ensureProgression(),stats=progressionStats();
+ let unlocked=0;
+ stats.achievements.forEach(a=>{
+  if(a.value<a.target||p.unlockedAchievements.includes(a.id))return;
+  p.unlockedAchievements.push(a.id);
+  awardProgressXP('achievement:'+a.id,25,'Conquista desbloqueada: '+a.title);
+  unlocked++;
+ });
+ return unlocked>0;
+}
+function seedProgressionHistory(){
+ const p=ensureProgression();
+ if(p.historyImported)return false;
+ (state.tasks||[]).filter(x=>x.status==='done'&&x.id).forEach(x=>awardProgressXP('task:'+x.id,20,'Atividade concluída'));
+ (state.study?.sessions||[]).filter(x=>x.id&&Number(x.seconds)>=900).forEach(x=>awardProgressXP('study:'+x.id,15,'Sessão de estudo registrada'));
+ (state.flashcards?.sessions||[]).filter(x=>x.id&&Number(x.reviewed)>=5).forEach(x=>awardProgressXP('flashcards:'+x.id,10,'Sessão de flashcards concluída'));
+ p.historyImported=true;
+ return true;
+}
+function awardDailyStudyGoalXP(){
+ const goalMinutes=Math.max(1,Number(state.study?.settings?.dailyGoalMinutes)||90);
+ if(studyRangeSeconds('today')>=goalMinutes*60)awardProgressXP('daily-study-goal:'+todayISO(),30,'Meta diária de estudo alcançada');
+}
+function progressionPage(){
+ const p=progressionStats(),minutes=Math.floor(p.studySeconds/60),hours=Math.floor(minutes/60),remainingMinutes=minutes%60;
+ const duration=hours?(hours+'h '+String(remainingMinutes).padStart(2,'0')+'min'):(minutes+' min');
+ const unlocked=p.achievements.filter(x=>x.unlocked).length;
+ const recent=p.recent.length?p.recent.map(item=>'<div class="ms-progress-history-row"><span class="ms-progress-history-mark"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="ms-progress-history-copy"><strong>'+esc(item.label)+'</strong><small>'+new Date(item.createdAt).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})+'</small></span><b>+'+item.xp+' XP</b></div>').join(''):'<div class="ms-progress-empty">Suas conquistas de XP aparecerão aqui conforme você concluir atividades, sessões de estudo e revisões.</div>';
+ const achievementCards=p.achievements.map(a=>'<article class="ms-progress-achievement '+(a.unlocked?'is-unlocked':'')+'"><span class="ms-progress-achievement-icon">'+a.icon+'</span><div class="ms-progress-achievement-copy"><strong>'+esc(a.title)+'</strong><small>'+esc(a.description)+'</small></div><b>'+(a.unlocked?'Conquistada':a.value.toLocaleString('pt-BR')+' / '+a.target)+'</b><div class="ms-progress-achievement-track"><i style="width:'+(a.unlocked?100:a.percent)+'%"></i></div></article>').join('');
+ return head('Jornada acadêmica','Acompanhe sua constância, reconheça seu esforço e veja sua evolução ao longo do tempo.')+
+ '<section class="ms-progress-hero"><div class="ms-progress-hero-copy"><span class="ms-progress-eyebrow"><i></i> SUA EVOLUÇÃO, NO SEU RITMO</span><h2>Nível '+p.level+'</h2><strong>'+p.levelName+'</strong><p>Pequenos passos consistentes constroem uma jornada acadêmica sólida.</p><div class="ms-progress-level-track"><span style="width:'+p.levelPercent+'%"></span></div><div class="ms-progress-level-foot"><span>'+p.levelXP+' XP neste nível</span><b>Faltam '+p.levelRemaining+' XP</b></div></div><div class="ms-progress-total"><span class="ms-progress-total-icon"><svg viewBox="0 0 24 24"><path d="M12 3.5 14.6 9l6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6-4.4-4.2 6-.8L12 3.5Z"/></svg></span><small>EXPERIÊNCIA ACUMULADA</small><strong>'+p.totalXP.toLocaleString('pt-BR')+'</strong><b>XP</b></div></section>'+
+ '<section class="ms-progress-metrics"><article class="ms-progress-metric"><span class="ms-progress-metric-icon tone-blue"><svg viewBox="0 0 24 24"><path d="M12 3c1.8 3.1 5.5 4.3 5.5 9a5.5 5.5 0 1 1-11 0c0-2 1-3.8 2.8-5.6.2 2.2 1.2 3.1 2.7 3.6C12.8 7.4 12.5 5.2 12 3Z"/></svg></span><small>Sequência atual</small><strong>'+p.streak.current+' <i>dias</i></strong><em>Maior sequência: '+p.streak.longest+' dias</em></article><article class="ms-progress-metric"><span class="ms-progress-metric-icon tone-violet"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><small>Tempo estudado</small><strong>'+duration+'</strong><em>Somente sessões registradas</em></article><article class="ms-progress-metric"><span class="ms-progress-metric-icon tone-green"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><small>Atividades concluídas</small><strong>'+p.doneTasks+'</strong><em>Em toda a sua jornada</em></article><article class="ms-progress-metric"><span class="ms-progress-metric-icon tone-amber"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 3h10a2 2 0 0 1 2 2v12M9 10h6M9 14h6"/></svg></span><small>Revisões de flashcards</small><strong>'+p.reviews+'</strong><em>'+unlocked+' de '+p.achievements.length+' conquistas liberadas</em></article></section>'+
+ '<section class="panel ms-progress-achievements"><div class="panel-head"><div><div class="overview-section-eyebrow">SUAS CONQUISTAS</div><div class="panel-title">Marcos da jornada</div><div class="panel-sub">Conquistas permanentes baseadas nos seus registros reais.</div></div><span class="ms-progress-achievement-count">'+unlocked+'/'+p.achievements.length+'</span></div><div class="ms-progress-achievement-grid">'+achievementCards+'</div></section>'+
+ '<section class="panel ms-progress-history"><div class="panel-head"><div><div class="overview-section-eyebrow">ATIVIDADE RECENTE</div><div class="panel-title">Experiência conquistada</div><div class="panel-sub">Cada recompensa é registrada uma única vez.</div></div></div>'+recent+'</section>'+
+ '<p class="ms-progress-footnote">Regras atuais: +20 XP por atividade concluída, +15 XP por sessão de estudo de pelo menos 15 minutos, +10 XP por sessão com 5 ou mais flashcards revisados e +30 XP ao atingir sua meta diária de estudo. Cada marco de conquista concede +25 XP.</p>';
+}
+
 function dashboard(){
  const subjects=activeSubjects(),tasks=scoped(state.tasks),grades=scoped(state.grades),events=scoped(state.events),sched=scoped(state.schedules),attendance=scoped(state.attendance);
  const pending=tasks.filter(t=>t.status!=='done'),done=tasks.filter(t=>t.status==='done').length;
@@ -3158,6 +3363,7 @@ function dashboard(){
  const attendanceTotal=attendance.reduce((sum,a)=>sum+(+a.lessons||1),0),attendancePresent=attendance.filter(a=>a.status==='present').reduce((sum,a)=>sum+(+a.lessons||1),0),attendancePercent=attendanceTotal?attendancePresent/attendanceTotal*100:null;
  const nextTasks=[...pending].sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')).slice(0,5);
  const profile=state.profile,semester=activeSemester(),progress=tasks.length?Math.round(done/tasks.length*100):0;
+ const journey=progressionStats();
  const greeting=profile.name?`Olá, ${esc(profile.name.split(' ')[0])}!`:'Olá, estudante!';
  const todayLabel=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
  const initials=profile.name?profile.name.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase():'MS';
@@ -3195,6 +3401,8 @@ function dashboard(){
     </div>
    </div>
   </section>
+
+  <section class="ms-progress-dashboard"><div class="ms-progress-dashboard-main"><span class="ms-progress-dashboard-kicker">JORNADA ACADÊMICA</span><strong>Nível ${journey.level} · ${journey.levelName}</strong><div class="ms-progress-dashboard-track"><i style="width:${journey.levelPercent}%"></i></div><small>${journey.levelXP} de ${MS_LEVEL_XP} XP para o próximo nível</small></div><div class="ms-progress-dashboard-stat"><strong>${journey.totalXP.toLocaleString('pt-BR')} XP</strong><small>experiência acumulada</small></div><div class="ms-progress-dashboard-stat"><strong>${journey.streak.current} dias</strong><small>sequência atual</small></div><button class="btn btn-secondary btn-small" data-nav="progress">Ver jornada <span class="btn-arrow">↗</span></button></section>
 
   <section class="overview-kpis" aria-label="Resumo do semestre">
    ${stat('kpi-blue','Disciplinas',subjects.length,semester?'no semestre ativo':'crie um semestre para começar',icons.subjects)}
@@ -3849,7 +4057,7 @@ function studyRangeSeconds(kind){const sessions=state.study.sessions||[],now=new
  else start=new Date(now.getFullYear(),now.getMonth(),1);
  return sessions.filter(x=>(new Date(x.startedAt||x.endedAt||0))>=start).reduce((sum,x)=>sum+(Number(x.seconds)||0),0);
 }
-function recordStudySession(seconds,completed=false,active=state.study.active){if(!active||seconds<1)return;state.study.sessions.unshift({id:uid(),subjectId:active.subjectId||'',mode:active.mode,seconds:Math.floor(seconds),startedAt:active.sessionStartedAt||new Date().toISOString(),endedAt:new Date().toISOString(),completed:!!completed});state.study.sessions=state.study.sessions.slice(0,500)}
+function recordStudySession(seconds,completed=false,active=state.study.active){if(!active||seconds<1)return null;const session={id:uid(),subjectId:active.subjectId||'',mode:active.mode,seconds:Math.floor(seconds),startedAt:active.sessionStartedAt||new Date().toISOString(),endedAt:new Date().toISOString(),completed:!!completed};state.study.sessions.unshift(session);state.study.sessions=state.study.sessions.slice(0,500);if(session.seconds>=900)awardProgressXP('study:'+session.id,15,'Sessão de estudo registrada');awardDailyStudyGoalXP();evaluateProgressAchievements();return session}
 function startStudy(){const study=state.study,now=Date.now();if(study.active){const a=study.active;if(a.status==='paused'){a.startedAt=now;a.status='running';save();render();return}return;}
  const subjectId=$('#studySubject')?.value||study.selectedSubjectId||'',mode=study.mode||'free';study.selectedSubjectId=subjectId;
  if(mode==='free')study.active={mode,status:'running',subjectId,elapsedSeconds:0,startedAt:now,sessionStartedAt:new Date(now).toISOString()};
@@ -4465,7 +4673,7 @@ function plannerPage(){
  <section class="planner-how"><div class="planner-how-icon">✦</div><div><strong>Como o planejamento funciona</strong><p>O planejador considera atividades pendentes, prioridades, datas de avaliação, aulas cadastradas e cartões vencidos. Ele respeita sua janela de disponibilidade e a meta diária. As sugestões podem ser ajustadas, concluídas ou removidas; nenhuma atividade é marcada como concluída automaticamente.</p></div><button class="btn btn-secondary btn-small" data-action="planner-settings">Personalizar rotina</button></section>`;
 }
 
-function render(){const el=$('#content');let html=({dashboard,planner:plannerPage,semesters:semestersPage,subjects:subjectsPage,schedule:schedulesPage,tasks:tasksPage,calendar:calendarPage,grades:gradesPage,attendance:attendancePage,materials:materialsPage,documents:documentsPage,flashcards:flashcardsPage,reports:reportsPage,settings:settingsPage,study:studyPage})[currentPage]();el.dataset.page=currentPage;el.classList.toggle('platform-remaster',['planner','semesters','tasks','grades','attendance','materials','flashcards','reports','settings','study'].includes(currentPage));el.innerHTML=html;msEnhanceSelects(el);el.classList.remove('page-enter');void el.offsetWidth;el.classList.add('page-enter');$('#breadcrumb').textContent=pageTitle(currentPage);$$('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===currentPage));renderNavGroups();$('#taskCount').textContent=scoped(state.tasks).filter(t=>t.status!=='done').length;updateSidebar();updateAuthButton();updateNotificationBell();if(notificationRefreshEnabled)refreshSmartNotifications();if(currentPage==='documents'&&activeDocumentId)requestAnimationFrame(()=>{paginateDocumentPages();updateDocumentPageControls()});}
+function render(){const el=$('#content');let html=({dashboard,planner:plannerPage,semesters:semestersPage,subjects:subjectsPage,schedule:schedulesPage,tasks:tasksPage,calendar:calendarPage,grades:gradesPage,attendance:attendancePage,materials:materialsPage,documents:documentsPage,flashcards:flashcardsPage,progress:progressionPage,reports:reportsPage,settings:settingsPage,study:studyPage})[currentPage]();el.dataset.page=currentPage;el.classList.toggle('platform-remaster',['planner','semesters','tasks','grades','attendance','materials','flashcards','progress','reports','settings','study'].includes(currentPage));el.innerHTML=html;msEnhanceSelects(el);el.classList.remove('page-enter');void el.offsetWidth;el.classList.add('page-enter');$('#breadcrumb').textContent=pageTitle(currentPage);$$('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===currentPage));renderNavGroups();$('#taskCount').textContent=scoped(state.tasks).filter(t=>t.status!=='done').length;updateSidebar();updateAuthButton();updateNotificationBell();if(notificationRefreshEnabled)refreshSmartNotifications();if(currentPage==='documents'&&activeDocumentId)requestAnimationFrame(()=>{paginateDocumentPages();updateDocumentPageControls()});}
 function updateSidebar(){const p=state.profile;$('#sideName').textContent=p.name||'Meu perfil';$('#sideCourse').textContent=p.course||'Personalize sua plataforma';$('#sideAvatar').innerHTML=p.photo?`<img alt="Foto de perfil" src="${esc(p.photo)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:esc(p.name?p.name.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase():'MS');$('#sideSemester').textContent=activeSemester()?.name||'Nenhum semestre';}
 function navigate(page){if(page==='flashcards'){flashcardsView='library';activeFlashcardDeckId=null;}const group=navGroupForPage(page);if(group){Object.keys(navExpandedGroups).forEach(key=>navExpandedGroups[key]=key===group);}if(currentPage==='documents'&&activeDocumentId)flushDocumentSave();currentPage=page;activeDocumentId=null;searchTerm='';$('#globalSearch').value='';render();$('#sidebar').classList.remove('open');$('#overlay').classList.remove('show');window.scrollTo(0,0);trackPageView(page)}
 function applyTheme(){const mode=state.settings.theme||'system';const systemDark=!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);const dark=mode==='dark'||(mode==='system'&&systemDark);const palette=['blue','pink','green','red'].includes(state.settings.palette)?state.settings.palette:'blue';document.body.classList.toggle('dark',dark);document.body.dataset.palette=palette;const themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta){const colors=dark?{blue:'#0b1424',pink:'#181119',green:'#101815',red:'#1a1114'}:{blue:'#f5f8fd',pink:'#fff7fb',green:'#f5fbf8',red:'#fff7f7'};themeMeta.content=colors[palette]||colors.blue;}const btn=$('#themeToggle');if(btn){btn.title=mode==='system'?'Tema automático · toque para alternar manualmente':dark?'Mudar para tema claro':'Mudar para tema escuro';btn.setAttribute('aria-label',btn.title)}}
@@ -5019,7 +5227,7 @@ body.dark[data-palette] .notification-pref-copy small { color: var(--muted) !imp
 
 </body></html>`);w.document.close();w.focus();w.print()}
 async function downloadMaterial(id){const m=getEntity('material',id);if(!m?.fileId)return;if(m.fileData){download(dataURLToBlob(m.fileData),m.fileName||'material');return}const f=await dbGet(FILE_STORE,m.fileId);if(!f?.blob){toast('Arquivo não encontrado neste navegador. Tente restaurar um backup que contenha o anexo.');return}download(f.blob,f.name||m.fileName||'material')}
-function handleAction(b){const a=b.dataset.action,id=b.dataset.id,type=b.dataset.type;if(flashcardHandleAction(a,b,id)||plannerHandleAction(a,b,id))return;switch(a){case 'new-document':createDocument('blank');break;case 'create-template':createDocument(b.dataset.template||'blank');break;case 'open-document':openDocument(id);break;case 'doc-prev-page':goToDocumentPage(activeDocPageIndex-1);break;case 'doc-next-page':goToDocumentPage(activeDocPageIndex+1);break;case 'doc-add-page':addDocumentPage();break;case 'back-documents':flushDocumentSave();activeDocumentId=null;render();break;case 'delete-document':deleteDocument(id);break;case 'export-docx':exportDocument('docx',id||null);break;case 'export-pdf':flushDocumentSave();exportDocument('pdf');break;case 'export-txt':flushDocumentSave();exportDocument('txt');break;case 'export-html':flushDocumentSave();exportDocument('html');break;case 'add':add('subject');break;case 'add-semester':add('semester');break;case 'add-subject':add('subject');break;case 'add-schedule':add('schedule',{subject:b.dataset.subject});break;case 'add-task':add('task',{subject:b.dataset.subject});break;case 'add-grade':add('grade',{subject:b.dataset.subject});break;case 'add-attendance':add('attendance',{subject:b.dataset.subject});break;case 'add-event':add('event',{date:b.dataset.date});break;case 'add-material':add('material',{subject:b.dataset.subject});break;case 'profile':openEntity('profile');break;case 'edit':if(type==='semester'||type==='subject'||type==='schedule'||type==='task'||type==='grade'||type==='attendance'||type==='event'||type==='material')openEntity(type,id);break;case 'edit-subject':openEntity('subject',b.dataset.id||'');break;case 'delete':removeEntity(type,id);break;case 'close-modal':closeModal();break;case 'activate-semester':state.activeSemesterId=id;save();render();toast('Semestre selecionado.');break;case 'toggle-task':{let t=state.tasks.find(x=>x.id===id);if(t)t.status=t.status==='done'?'pending':'done';save();trackAnalyticsEvent('task_status_changed');render();break}case 'subject-detail':subjectDetail(id);break;case 'schedule-view':scheduleView=b.dataset.view;render();break;case 'select-date':calendarSelected=b.dataset.date;render();break;case 'calendar-view':calendarView=b.dataset.view||'month';render();break;case 'calendar-filter':calendarFilter=b.dataset.filter||'all';render();break;case 'month-prev':calendarCursor.setMonth(calendarCursor.getMonth()-1);render();break;case 'month-next':calendarCursor.setMonth(calendarCursor.getMonth()+1);render();break;case 'month-today':calendarCursor=new Date(new Date().getFullYear(),new Date().getMonth(),1);calendarSelected=todayISO();render();break;case 'backup':backup();break;case 'restore':$('#restoreFile').click();break;case 'export-csv':exportCSV();break;case 'print-report':printPerformanceReport();break;case 'download-material':downloadMaterial(id);break;case 'save-settings':saveSettings();break;case 'calc-required':calculateRequired();break;case 'study-mode-free':state.study.mode='free';save();render();break;case 'study-mode-pomodoro':state.study.mode='pomodoro';save();render();break;case 'study-start':startStudy();break;case 'study-resume':startStudy();break;case 'study-pause':pauseStudy();break;case 'study-finish':finishStudy();break;case 'auth-account':handleGoogleAccount();break;case 'clear-data':if(confirm('Apagar TODOS os dados desta plataforma? Esta ação não pode ser desfeita sem backup.')){state=initial();try{localStorage.removeItem(LOCAL_KEY)}catch(e){}const finishClear=async()=>{if(db){await new Promise(resolve=>{try{const tx=db.transaction([STORE,FILE_STORE],'readwrite');tx.objectStore(STORE).clear();tx.objectStore(FILE_STORE).clear();tx.oncomplete=resolve;tx.onerror=resolve;tx.onabort=resolve}catch(e){resolve()}})}await save();navigate('dashboard');toast('Dados apagados.')};finishClear()}break;case 'analytics-settings':showAnalyticsPreferences(true);break;case 'toggle-browser-notifications':toggleBrowserNotifications();break;case 'replay-onboarding':startOnboarding(true);break;case 'storage-info':toast(!db&&!localStorageWorks?'Este modo de abertura não permite confirmar salvamento. Use uma versão hospedada em HTTPS e faça backup.':`Armazenamento detectado: ${db?'IndexedDB ':''}${localStorageWorks?'cópia local':''}. Faça backups regulares.`);break}}
+function handleAction(b){const a=b.dataset.action,id=b.dataset.id,type=b.dataset.type;if(flashcardHandleAction(a,b,id)||plannerHandleAction(a,b,id))return;switch(a){case 'new-document':createDocument('blank');break;case 'create-template':createDocument(b.dataset.template||'blank');break;case 'open-document':openDocument(id);break;case 'doc-prev-page':goToDocumentPage(activeDocPageIndex-1);break;case 'doc-next-page':goToDocumentPage(activeDocPageIndex+1);break;case 'doc-add-page':addDocumentPage();break;case 'back-documents':flushDocumentSave();activeDocumentId=null;render();break;case 'delete-document':deleteDocument(id);break;case 'export-docx':exportDocument('docx',id||null);break;case 'export-pdf':flushDocumentSave();exportDocument('pdf');break;case 'export-txt':flushDocumentSave();exportDocument('txt');break;case 'export-html':flushDocumentSave();exportDocument('html');break;case 'add':add('subject');break;case 'add-semester':add('semester');break;case 'add-subject':add('subject');break;case 'add-schedule':add('schedule',{subject:b.dataset.subject});break;case 'add-task':add('task',{subject:b.dataset.subject});break;case 'add-grade':add('grade',{subject:b.dataset.subject});break;case 'add-attendance':add('attendance',{subject:b.dataset.subject});break;case 'add-event':add('event',{date:b.dataset.date});break;case 'add-material':add('material',{subject:b.dataset.subject});break;case 'profile':openEntity('profile');break;case 'edit':if(type==='semester'||type==='subject'||type==='schedule'||type==='task'||type==='grade'||type==='attendance'||type==='event'||type==='material')openEntity(type,id);break;case 'edit-subject':openEntity('subject',b.dataset.id||'');break;case 'delete':removeEntity(type,id);break;case 'close-modal':closeModal();break;case 'activate-semester':state.activeSemesterId=id;save();render();toast('Semestre selecionado.');break;case 'toggle-task':{let t=state.tasks.find(x=>x.id===id),earned=false;if(t){const wasDone=t.status==='done';t.status=wasDone?'pending':'done';if(!wasDone){earned=awardProgressXP('task:'+t.id,20,'Atividade concluída');evaluateProgressAchievements();}}save();trackAnalyticsEvent('task_status_changed');render();if(earned)toast('Atividade concluída · +20 XP');break}case 'subject-detail':subjectDetail(id);break;case 'schedule-view':scheduleView=b.dataset.view;render();break;case 'select-date':calendarSelected=b.dataset.date;render();break;case 'calendar-view':calendarView=b.dataset.view||'month';render();break;case 'calendar-filter':calendarFilter=b.dataset.filter||'all';render();break;case 'month-prev':calendarCursor.setMonth(calendarCursor.getMonth()-1);render();break;case 'month-next':calendarCursor.setMonth(calendarCursor.getMonth()+1);render();break;case 'month-today':calendarCursor=new Date(new Date().getFullYear(),new Date().getMonth(),1);calendarSelected=todayISO();render();break;case 'backup':backup();break;case 'restore':$('#restoreFile').click();break;case 'export-csv':exportCSV();break;case 'print-report':printPerformanceReport();break;case 'download-material':downloadMaterial(id);break;case 'save-settings':saveSettings();break;case 'calc-required':calculateRequired();break;case 'study-mode-free':state.study.mode='free';save();render();break;case 'study-mode-pomodoro':state.study.mode='pomodoro';save();render();break;case 'study-start':startStudy();break;case 'study-resume':startStudy();break;case 'study-pause':pauseStudy();break;case 'study-finish':finishStudy();break;case 'auth-account':handleGoogleAccount();break;case 'clear-data':if(confirm('Apagar TODOS os dados desta plataforma? Esta ação não pode ser desfeita sem backup.')){state=initial();try{localStorage.removeItem(LOCAL_KEY)}catch(e){}const finishClear=async()=>{if(db){await new Promise(resolve=>{try{const tx=db.transaction([STORE,FILE_STORE],'readwrite');tx.objectStore(STORE).clear();tx.objectStore(FILE_STORE).clear();tx.oncomplete=resolve;tx.onerror=resolve;tx.onabort=resolve}catch(e){resolve()}})}await save();navigate('dashboard');toast('Dados apagados.')};finishClear()}break;case 'analytics-settings':showAnalyticsPreferences(true);break;case 'toggle-browser-notifications':toggleBrowserNotifications();break;case 'replay-onboarding':startOnboarding(true);break;case 'storage-info':toast(!db&&!localStorageWorks?'Este modo de abertura não permite confirmar salvamento. Use uma versão hospedada em HTTPS e faça backup.':`Armazenamento detectado: ${db?'IndexedDB ':''}${localStorageWorks?'cópia local':''}. Faça backups regulares.`);break}}
 function calculateRequired(){const id=$('#calcSubject')?.value,target=Number($('#calcTarget')?.value),weight=Number($('#calcWeight')?.value),out=$('#requiredResult');if(!id||!Number.isFinite(target)||target<0||target>10||!Number.isFinite(weight)||weight<=0){toast('Informe disciplina, média entre 0 e 10 e peso maior que zero.');return}const gs=state.grades.filter(g=>g.subjectId===id&&+g.max>0&&+g.weight>0&&Number.isFinite(+g.score)),sum=gs.reduce((a,g)=>a+(+g.score/+g.max*10)*(+g.weight),0),oldWeight=gs.reduce((a,g)=>a+(+g.weight),0),needed=(target*(oldWeight+weight)-sum)/weight;out.innerHTML=needed>10?`<span class="pill red">Nota acima de 10</span> Mesmo tirando 10, a média desejada não será alcançada com apenas essa avaliação e esse peso.`:needed<=0?`<span class="pill green">Meta alcançada</span> Você já atingiu a média desejada; uma nota 0 nesta avaliação ainda manteria a meta.`:`Você precisa obter aproximadamente <strong>${fmtNum(needed,2)} / 10</strong> na próxima avaliação para chegar à média ${fmtNum(target,2)}, considerando peso ${fmtNum(weight,2)}. A simulação considera todas as notas registradas nesta disciplina.`}function saveSettings(){const theme=$('#themeSelect')?.value||'system',min=$('#minGrade')?.value,limit=$('#attendanceLimit')?.value,time=$('#timeFormat')?.value;if(min!==''&&(Number(min)<0||Number(min)>10)){toast('A média mínima deve ficar entre 0 e 10.');return}if(limit!==''&&(Number(limit)<0||Number(limit)>100)){toast('A frequência mínima deve ficar entre 0 e 100%.');return}state.settings={...state.settings,theme,minGrade:min,attendanceLimit:limit,timeFormat:time};applyTheme();save();render();toast('Preferências salvas.')}
 function globalSearchEntries(){
  const semName=id=>state.semesters.find(x=>x.id===id)?.name||'Sem semestre vinculado';
