@@ -2480,6 +2480,27 @@ body.dark .event-private-toggle{background:var(--bg)}
  .event-modal-actions{position:sticky;bottom:-1px;margin-top:0;padding:11px 0 max(2px,env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){.event-observations>summary:after{transition:none!important}}
+
+.event-allday-toggle{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s,transform .2s}
+.event-allday-toggle:hover{border-color:color-mix(in srgb,var(--blue) 42%,var(--line));background:color-mix(in srgb,var(--blue) 3%,var(--surface))}
+.event-allday-toggle:has(input:checked){border-color:color-mix(in srgb,var(--blue) 65%,var(--line));background:color-mix(in srgb,var(--blue) 8%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--blue) 12%,transparent)}
+.event-allday-toggle input{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;opacity:0!important}
+.event-allday-icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid color-mix(in srgb,var(--blue) 15%,var(--line));border-radius:12px;background:var(--soft);color:var(--blue);transition:background .2s,color .2s,border-color .2s,transform .2s}
+.event-allday-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.event-allday-copy{display:grid;gap:3px;min-width:0;flex:1}
+.event-allday-copy strong{font-size:11px;font-weight:800;line-height:1.35;color:var(--ink)}
+.event-allday-copy small{font-size:9px;font-weight:500;line-height:1.45;color:var(--muted)}
+.event-allday-indicator{display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border:1.5px solid var(--line);border-radius:50%;background:var(--surface);color:transparent;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.event-allday-indicator svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.event-allday-toggle:has(input:checked) .event-allday-indicator{border-color:var(--button-primary,var(--blue));background:var(--button-primary,var(--blue));color:#fff;transform:scale(1.04)}
+.event-allday-toggle:has(input:checked) .event-allday-icon{background:color-mix(in srgb,var(--blue) 15%,var(--surface));border-color:color-mix(in srgb,var(--blue) 28%,var(--line));transform:translateY(-1px)}
+.event-allday-toggle:focus-within{outline:3px solid color-mix(in srgb,var(--blue) 17%,transparent);outline-offset:2px}
+body.dark .event-allday-toggle{background:var(--surface);border-color:var(--line)}
+body.dark .event-allday-toggle:has(input:checked){background:color-mix(in srgb,var(--blue) 13%,var(--surface));border-color:color-mix(in srgb,var(--blue) 58%,var(--line))}
+body.dark .event-allday-icon{background:color-mix(in srgb,var(--blue) 13%,var(--surface));border-color:var(--line)}
+@media(max-width:540px){.event-allday-toggle{min-height:66px;padding:11px 12px;gap:10px}.event-allday-icon{flex-basis:36px;width:36px;height:36px}.event-allday-copy strong{font-size:11px}.event-allday-copy small{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.event-allday-toggle,.event-allday-icon,.event-allday-indicator{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -4882,7 +4903,7 @@ function openEntity(type,id=null,extra={}){let data=id?getEntity(type,id):{};con
  '<div class="field full"><label class="event-private-toggle"><input type="checkbox" name="private" '+(data.private?'checked':'')+'><span><strong>Manter detalhes privados</strong><small>Notificações e avisos mostrarão apenas “Compromisso pessoal próximo”.</small></span></label></div>'+
  '</div></div></section>'+
  '<section class="event-form-section full event-time-section"><div class="event-form-section-title"><span class="event-form-section-icon neutral"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></svg></span><div><strong>Horário e duração</strong><small>Defina quando começa e quanto tempo deve ocupar.</small></div></div>'+
- '<div class="field full"><label class="event-allday-toggle"><input type="checkbox" name="allDay" '+(data.allDay?'checked':'')+'><span>Compromisso de dia inteiro</span></label></div>'+
+ '<div class="field full"><label class="event-allday-toggle"><input type="checkbox" name="allDay" '+(data.allDay?'checked':'')+'><span class="event-allday-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span><span class="event-allday-copy"><strong>Compromisso de dia inteiro</strong><small>Este compromisso ocupa o dia todo, sem horário específico.</small></span><span class="event-allday-indicator" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4.2 4.2L19 6.5"/></svg></span></label></div>'+
  '<div class="event-time-grid" data-event-time-fields '+(data.allDay?'hidden':'')+'>'+
  field('Horário de início','time',data.time||'','time')+
  field('Duração','durationMinutes',Number(data.durationMinutes)||60,'select',{options:[15,30,45,60,90,120,180,240,360].map(n=>'<option value="'+n+'" '+((Number(data.durationMinutes)||60)===n?'selected':'')+'>'+(n<60?n+' min':(n/60)+' h'+(n%60?' '+n%60+' min':''))+'</option>').join('')})+
